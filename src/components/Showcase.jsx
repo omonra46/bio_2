@@ -1,52 +1,52 @@
 import ArcGallery from "./ArcGallery.jsx";
 
 /*
- * Витрина «Избранное» — WebGL-лента проектов.
- * Пока это проба с заглушками: фото из демо компонента, названия-плейсхолдеры.
- * Когда появятся реальные работы — замените ITEMS на свои проекты
- * (image, title, caption, href — клик поведёт по ссылке).
+ * Витрина «Стек» — WebGL-лента технологий.
+ * Сейчас это заглушки с фото из демо компонента; когда появятся реальные
+ * работы — замените ITEMS на свои проекты (image, title, caption, href —
+ * клик поведёт по ссылке).
  */
 
 const ITEMS = [
   {
     image: "https://reacthive.dev/library/photos/violet-blur.webp",
-    title: "Проект 1",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "HTML",
+    caption: "Разметка — скелет любой веб-страницы.",
   },
   {
     image: "https://reacthive.dev/library/photos/orange-dancers.webp",
-    title: "Проект 2",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "CSS",
+    caption: "Стили и сетки: как сайт выглядит и адаптируется.",
   },
   {
     image: "https://reacthive.dev/library/photos/spinning-dress.webp",
-    title: "Проект 3",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "JavaScript",
+    caption: "Логика на клиенте: интерактив, анимации, всё живое.",
   },
   {
     image: "https://reacthive.dev/library/photos/green-dancer.webp",
-    title: "Проект 4",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "Python",
+    caption: "Скрипты, автоматизация и путь к бэкенду.",
   },
   {
     image: "https://reacthive.dev/library/photos/beach-blur.webp",
-    title: "Проект 5",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "React",
+    caption: "Компонентный фронтенд — на нём собран и этот сайт.",
   },
   {
     image: "https://reacthive.dev/library/photos/stage-dancers.webp",
-    title: "Проект 6",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "Tailwind",
+    caption: "Утилитарные стили: быстро и без лишнего CSS.",
   },
   {
     image: "https://reacthive.dev/library/photos/neon-crowd.webp",
-    title: "Проект 7",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "TypeScript",
+    caption: "JavaScript со строгими типами для больших проектов.",
   },
   {
     image: "https://reacthive.dev/library/photos/yellow-walk.webp",
-    title: "Проект 8",
-    caption: "Место для вашей будущей работы: сайт, приложение или видео.",
+    title: "Git",
+    caption: "Версии и история кода — must have каждого проекта.",
   },
 ];
 
@@ -64,13 +64,13 @@ export default function Showcase() {
       className="bg-[#111111]"
       cursor={
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-semibold text-[#111111] shadow-[0_16px_36px_-12px_rgba(0,0,0,0.7)]">
-          Скоро
+          Стек
         </span>
       }
     >
       <div className="absolute inset-x-0 top-0 mx-auto max-w-[1000px] px-5 pt-[9svh]">
         <h2 className="reveal text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.09] tracking-[-0.025em]">
-          Избранное.{" "}
+          Стек.{" "}
           <span className="hidden text-[#8e8e93] md:inline">Скролл или перетаскивание.</span>
           <span className="text-[#8e8e93] md:hidden">Свайпайте.</span>
         </h2>

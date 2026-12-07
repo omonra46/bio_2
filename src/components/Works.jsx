@@ -40,6 +40,12 @@ export default function Works() {
         }}
       />
 
+      {/* мягкий переход от чёрного фона «Обо мне» */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[140px] bg-gradient-to-b from-black to-transparent"
+      />
+
       <div className="relative mx-auto max-w-[1000px] px-5">
         <h2 className="reveal mb-12 text-[clamp(1.5rem,4vw,2.2rem)] font-extrabold">
           Работы

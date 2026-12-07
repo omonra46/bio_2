@@ -46,6 +46,12 @@ export default function Showcase() {
           backgroundSize: "22px 22px",
         }}
       />
+
+      {/* мягкий переход к чёрному фону «Контактов» */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-t from-black to-transparent"
+      />
     </ArcGallery>
   );
 }

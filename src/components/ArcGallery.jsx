@@ -102,6 +102,7 @@ export default function ArcGallery({
   ink = "rgba(255,255,255,0.7)",
   titleWeight = 500,
   captionWeight = 400,
+  termCards = false, // режим «понятий»: чёрные карточки с термином, без фото и подписей
   cursor,
   children,
   className = "",
@@ -188,6 +189,9 @@ export default function ArcGallery({
 
     // --- текстуры ---
     const photos = items.map((item) => {
+      if (termCards || !item.image) {
+        return { complete: false, naturalWidth: 0 }; // заглушка вместо фото
+      }
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.decoding = "async";
@@ -199,6 +203,36 @@ export default function ArcGallery({
     let dead = false;
 
     const upload = (i) => {
+      if (termCards) {
+        // Режим «понятий»: карточка целиком чёрная, на ней — термин строгим моношрифтом
+        const w = Math.round(L.img * dpr * ratio);
+        const h = Math.round(L.img * dpr);
+        if (!w || !h) return;
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        const cx = cv.getContext("2d");
+        cx.fillStyle = "#000000";
+        cx.fillRect(0, 0, w, h);
+        cx.textAlign = "center";
+        cx.textBaseline = "middle";
+        cx.fillStyle = "#ffffff";
+        let fs = h * 0.28;
+        for (;;) {
+          cx.font = `700 ${fs}px "Consolas", "SF Mono", Menlo, monospace`;
+          if (cx.measureText(items[i].title).width <= w * 0.82 || fs < h * 0.06) break;
+          fs *= 0.92;
+        }
+        cx.fillText(items[i].title, w / 2, h / 2 + fs * 0.04);
+        gl.bindTexture(gl.TEXTURE_2D, photoTexs[i]);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return;
+      }
       const img = photos[i];
       if (dead || !img.complete || !img.naturalWidth) return;
       gl.bindTexture(gl.TEXTURE_2D, photoTexs[i]);
@@ -221,6 +255,7 @@ export default function ArcGallery({
 
     const paintText = (i) => {
       if (dead) return;
+      if (termCards) return; // в режиме «понятий» надписей над карточками нет
       const item = items[i];
       const w = Math.round(L.w * dpr);
       const h = Math.round(L.h * dpr);
@@ -287,6 +322,14 @@ export default function ArcGallery({
       const wrap = phone ? panelW * 0.92 : panelW * 0.66;
       const top = name * 1.6;
       const imgH = panelW / ratio;
+
+      // Режим «понятий»: карточка занимает всю панель — без места под заголовок/подпись
+      if (termCards) {
+        L = { w: panelW, h: imgH, img: imgH, top: 0, name: 0, cap: 0, wrap: panelW * 0.8 };
+        gap = phone ? 14 : portrait ? 18 : 22;
+        paintAll();
+        return;
+      }
 
       L = {
         w: panelW,
@@ -461,19 +504,21 @@ export default function ArcGallery({
     layout();
 
     // фото загрузились — перезаливаем текстуры
-    const loadHandlers = photos.map((img, i) => {
-      const fn = () => {
-        upload(i);
-        wake();
-      };
-      img.addEventListener("load", fn);
-      return fn;
-    });
+    const loadHandlers = termCards
+      ? []
+      : photos.map((img, i) => {
+          const fn = () => {
+            upload(i);
+            wake();
+          };
+          img.addEventListener("load", fn);
+          return fn;
+        });
 
     // старт «волны» появления — после шрифтов и картинок
     Promise.all([
       document.fonts.ready,
-      ...photos.map((p) => p.decode().catch(() => {})),
+      ...photos.map((p) => (p.decode ? p.decode().catch(() => {}) : Promise.resolve())),
     ]).then(() => {
       if (dead) return;
       paintAll();
@@ -581,7 +626,9 @@ export default function ArcGallery({
 
     return () => {
       dead = true;
-      photos.forEach((img, i) => img.removeEventListener("load", loadHandlers[i]));
+      photos.forEach((img, i) =>
+        img.removeEventListener ? img.removeEventListener("load", loadHandlers[i]) : null
+      );
       cancelAnimationFrame(raf);
       io.disconnect();
       clearTimeout(rsTimer);
@@ -603,7 +650,7 @@ export default function ArcGallery({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [items, accent, ink, titleWeight, captionWeight, ratio]);
+  }, [items, accent, ink, titleWeight, captionWeight, ratio, termCards]);
 
   return (
     <section className={`relative ${className}`}>

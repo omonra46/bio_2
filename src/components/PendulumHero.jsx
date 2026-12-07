@@ -156,7 +156,9 @@ export default function PendulumHero({
   const store = useRef({
     s: { a1: -0.5, w1: 0, a2: -0.5, w2: 0 },
     faces: { L: 0, R: 0 },
-    armed: { L: false, R: false },
+    nextFace: "R", // порядок смены: сначала тёмная (R), потом светлая (L)
+    lastSide: null,
+    sideReady: false,
     w: 0,
     h: 0,
     fit: null,
@@ -305,21 +307,23 @@ export default function PendulumHero({
       const angle = s.a1;
       const side = hiddenSide(angle, span);
       let changed = false;
-      if (side === "L") {
-        if (O.armed.L) {
-          O.faces = { L: (O.faces.L + 1) % O.na, R: O.faces.R };
-          O.armed.L = false;
+
+      // Смена фразы на каждом пролёте мимо текста:
+      // шнур вышел из текстовой зоны — меняем следующую сторону (R, затем L, по очереди)
+      if (!O.sideReady) {
+        O.lastSide = side;
+        O.sideReady = true;
+      } else {
+        if (side && side !== O.lastSide) {
+          if (O.nextFace === "R") {
+            O.faces = { ...O.faces, R: (O.faces.R + 1) % O.nq };
+          } else {
+            O.faces = { ...O.faces, L: (O.faces.L + 1) % O.na };
+          }
+          O.nextFace = O.nextFace === "R" ? "L" : "R";
           changed = true;
         }
-        O.armed.L = true;
-      }
-      if (side === "R") {
-        if (O.armed.R) {
-          O.faces = { L: O.faces.L, R: (O.faces.R + 1) % O.nq };
-          O.armed.R = false;
-          changed = true;
-        }
-        O.armed.R = true;
+        O.lastSide = side;
       }
       if (changed) setFaces({ ...O.faces });
 

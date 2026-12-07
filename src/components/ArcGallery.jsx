@@ -654,6 +654,12 @@ export default function ArcGallery({
     wake();
 
     // --- ввод ---
+    // Полоса карточек: листаем только когда курсор над ней, остальное — скролл страницы
+    const inStrip = (clientY) => {
+      const r = host.getBoundingClientRect();
+      const stripY = r.top + r.height / 2 + H * 0.075; // центр полосы (midY)
+      return Math.abs(clientY - stripY) < L.h / 2 + 10;
+    };
     const onMove = (e) => {
       if (e.pointerType === "touch") return;
       const r = host.getBoundingClientRect();
@@ -671,7 +677,7 @@ export default function ArcGallery({
       wake();
     };
     const onDown = (e) => {
-      if (reduced || e.button !== 0) return;
+      if (reduced || e.button !== 0 || !inStrip(e.clientY)) return;
       drag.down = true;
       drag.id = e.pointerId;
       drag.x = e.clientX;
@@ -719,7 +725,7 @@ export default function ArcGallery({
       if (href) window.location.assign(href);
     };
     const onWheel = (e) => {
-      if (reduced) return;
+      if (reduced || !inStrip(e.clientY)) return;
       e.preventDefault();
       const mult = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
       const delta =

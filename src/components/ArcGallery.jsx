@@ -236,7 +236,7 @@ export default function ArcGallery({
 
         // тонкая рамка со скруглением под клип шейдера
         const r = 10 * dpr;
-        const pad = w * 0.05;
+        const pad = w * 0.04;
         cx.strokeStyle = "rgba(255,255,255,0.28)";
         cx.lineWidth = 1 * dpr;
         cx.beginPath();
@@ -271,15 +271,15 @@ export default function ArcGallery({
         cx.lineTo(w - pad, pad + idxPx * 0.75);
         cx.stroke();
 
-        // термин крупно, слева
+        // термин крупно, слева — заполняет карточку, пустоты не остаётся
         cx.fillStyle = "#ffffff";
-        let fs = h * 0.26;
+        let fs = h * 0.5;
         for (;;) {
           cx.font = `600 ${fs}px "Space Grotesk", "Inter", sans-serif`;
           if (cx.measureText(items[i].title).width <= w - 2 * pad || fs < h * 0.06) break;
           fs *= 0.92;
         }
-        cx.fillText(items[i].title, pad, h * 0.58);
+        cx.fillText(items[i].title, pad, h * 0.56);
 
         // идеограмма вместо подписи — в правом нижнем углу
         const glyph = items[i].glyph;

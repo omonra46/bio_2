@@ -26,7 +26,6 @@ export default function Showcase() {
       curve={1}
       split={0.6}
       parallax={1}
-      ratio={2.2}
       accent="#f2f2f2"
       ink="rgba(242,242,242,0.6)"
       titleWeight={400}

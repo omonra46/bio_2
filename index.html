@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иван Иванов — Портфолио</title>
+  <meta name="description" content="Личное портфолио: работы, навыки, контакты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">Иван Иванов</a>
+      <nav class="nav" id="nav">
+        <a href="#about" class="nav__link">Обо мне</a>
+        <a href="#works" class="nav__link">Работы</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <p class="hero__hello reveal">Привет, меня зовут Иван 👋</p>
+        <h1 class="hero__title reveal">Я — <span class="accent">веб-разработчик</span></h1>
+        <p class="hero__subtitle reveal">Делаю сайты и приложения. Здесь вы можете посмотреть мои работы и связаться со мной.</p>
+        <div class="hero__actions reveal">
+          <a href="#contacts" class="btn btn--primary">Связаться</a>
+          <a href="#works" class="btn btn--ghost">Смотреть работы</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">Обо мне</h2>
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p>Краткое описание о себе: кто вы, чем занимаетесь, что любите в своей работе. Это заглушка — замените на свой текст.</p>
+            <p>Пара предложений об опыте и подходе к работе.</p>
+          </div>
+          <ul class="skills reveal">
+            <li class="skills__item">HTML / CSS</li>
+            <li class="skills__item">JavaScript</li>
+            <li class="skills__item">Дизайн</li>
+            <li class="skills__item">Ваша технология</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Работы -->
+    <section class="section section--alt" id="works">
+      <div class="container">
+        <h2 class="section__title reveal">Работы</h2>
+        <div class="works__grid">
+          <article class="card reveal">
+            <div class="card__img"></div>
+            <h3 class="card__title">Проект 1</h3>
+            <p class="card__desc">Краткое описание проекта. Что сделано, какие задачи решены.</p>
+            <a href="#" class="card__link">Смотреть →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__img"></div>
+            <h3 class="card__title">Проект 2</h3>
+            <p class="card__desc">Краткое описание проекта. Что сделано, какие задачи решены.</p>
+            <a href="#" class="card__link">Смотреть →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__img"></div>
+            <h3 class="card__title">Проект 3</h3>
+            <p class="card__desc">Краткое описание проекта. Что сделано, какие задачи решены.</p>
+            <a href="#" class="card__link">Смотреть →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2 class="section__title reveal">Контакты</h2>
+        <p class="contacts__text reveal">Пишите — обсудим ваш проект.</p>
+        <div class="contacts__links reveal">
+          <a href="mailto:ivan@example.com" class="contact-chip">✉️ ivan@example.com</a>
+          <a href="https://t.me/username" class="contact-chip" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://github.com/username" class="contact-chip" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Иван Иванов</span>
+      <a href="#hero" class="footer__up">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -46,14 +46,6 @@ export default function Showcase() {
           backgroundSize: "22px 22px",
         }}
       />
-
-      <div className="absolute inset-x-0 top-0 mx-auto max-w-[1000px] px-5 pt-[9svh]">
-        <h2 className="reveal text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.09] tracking-[-0.025em]">
-          Стек.{" "}
-          <span className="hidden text-[#8e8e93] md:inline">Скролл или перетаскивание.</span>
-          <span className="text-[#8e8e93] md:hidden">Свайпайте.</span>
-        </h2>
-      </div>
     </ArcGallery>
   );
 }

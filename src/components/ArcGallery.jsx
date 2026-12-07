@@ -204,7 +204,8 @@ export default function ArcGallery({
 
     const upload = (i) => {
       if (termCards) {
-        // Режим «понятий»: карточка целиком чёрная, на ней — термин строгим моношрифтом
+        // Режим «понятий»: карточка-постер — тёмная плашка с точечным паттерном,
+        // тонкая рамка, индекс, термин (Space Grotesk) и подпись моношрифтом.
         const w = Math.round(L.img * dpr * ratio);
         const h = Math.round(L.img * dpr);
         if (!w || !h) return;
@@ -212,18 +213,78 @@ export default function ArcGallery({
         cv.width = w;
         cv.height = h;
         const cx = cv.getContext("2d");
-        cx.fillStyle = "#000000";
+        const mono = `"Consolas", "SF Mono", Menlo, monospace`;
+
+        // фон чуть темнее секции — карточка отделяется от фона
+        cx.fillStyle = "#0a0a0a";
         cx.fillRect(0, 0, w, h);
-        cx.textAlign = "center";
-        cx.textBaseline = "middle";
+
+        // точечный паттерн — как «стол» в разделе работ
+        const step = 22 * dpr;
+        cx.fillStyle = "rgba(255,255,255,0.05)";
+        for (let y = step / 2; y < h; y += step) {
+          for (let x = step / 2; x < w; x += step) {
+            cx.beginPath();
+            cx.arc(x, y, 1.1 * dpr, 0, Math.PI * 2);
+            cx.fill();
+          }
+        }
+
+        // тонкая рамка со скруглением под клип шейдера
+        const r = 10 * dpr;
+        const pad = w * 0.05;
+        cx.strokeStyle = "rgba(255,255,255,0.28)";
+        cx.lineWidth = 1 * dpr;
+        cx.beginPath();
+        if (cx.roundRect) {
+          cx.roundRect(0.5 * dpr, 0.5 * dpr, w - 1 * dpr, h - 1 * dpr, r);
+        } else {
+          cx.rect(0.5 * dpr, 0.5 * dpr, w - 1 * dpr, h - 1 * dpr);
+        }
+        cx.stroke();
+
+        // блик по верхнему краю — глубина, как у стеклянных папок
+        cx.strokeStyle = "rgba(255,255,255,0.5)";
+        cx.beginPath();
+        cx.moveTo(r, 0.75 * dpr);
+        cx.lineTo(w * 0.42, 0.75 * dpr);
+        cx.stroke();
+
+        // строка-шапка: индекс + линия-разделитель
+        const idxPx = Math.max(11 * dpr, h * 0.03);
+        cx.textBaseline = "alphabetic";
+        cx.textAlign = "left";
+        cx.fillStyle = "rgba(255,255,255,0.55)";
+        cx.font = `500 ${idxPx}px ${mono}`;
+        const indexText = `${String(i + 1).padStart(2, "0")} / ${String(
+          items.length
+        ).padStart(2, "0")}`;
+        cx.fillText(indexText, pad, pad + idxPx);
+        const idxW = cx.measureText(indexText).width;
+        cx.strokeStyle = "rgba(255,255,255,0.15)";
+        cx.beginPath();
+        cx.moveTo(pad + idxW + 10 * dpr, pad + idxPx * 0.75);
+        cx.lineTo(w - pad, pad + idxPx * 0.75);
+        cx.stroke();
+
+        // термин крупно, слева
         cx.fillStyle = "#ffffff";
-        let fs = h * 0.28;
+        let fs = h * 0.26;
         for (;;) {
-          cx.font = `700 ${fs}px "Consolas", "SF Mono", Menlo, monospace`;
-          if (cx.measureText(items[i].title).width <= w * 0.82 || fs < h * 0.06) break;
+          cx.font = `600 ${fs}px "Space Grotesk", "Inter", sans-serif`;
+          if (cx.measureText(items[i].title).width <= w - 2 * pad || fs < h * 0.06) break;
           fs *= 0.92;
         }
-        cx.fillText(items[i].title, w / 2, h / 2 + fs * 0.04);
+        cx.fillText(items[i].title, pad, h * 0.58);
+
+        // подпись внизу моношрифтом
+        if (items[i].caption) {
+          const capPx = Math.max(11 * dpr, h * 0.032);
+          cx.fillStyle = "rgba(255,255,255,0.55)";
+          cx.font = `400 ${capPx}px ${mono}`;
+          cx.fillText(items[i].caption, pad, h - pad);
+        }
+
         gl.bindTexture(gl.TEXTURE_2D, photoTexs[i]);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
@@ -518,6 +579,7 @@ export default function ArcGallery({
     // старт «волны» появления — после шрифтов и картинок
     Promise.all([
       document.fonts.ready,
+      document.fonts.load('600 80px "Space Grotesk"').catch(() => {}),
       ...photos.map((p) => (p.decode ? p.decode().catch(() => {}) : Promise.resolve())),
     ]).then(() => {
       if (dead) return;

@@ -95,6 +95,8 @@ void main() {
   o = col * shown;
 }`;
 
+const SCREEN_INSET = 24; // небольшой отступ ленты от краёв экрана, px
+
 export default function ArcGallery({
   items,
   curve = 1,
@@ -466,8 +468,11 @@ export default function ArcGallery({
         H = denseH;
         canvas.height = Math.round(H * dpr);
         stripOffset = (padTop - padBottom) / 2;
-        // лента стартует от левого края экрана
-        stripEdge = Math.max(0, (W - L.w) / (2 * Math.max(1, L.w + gap)));
+        // лента стартует почти от левого края экрана, с небольшим отступом
+        stripEdge = Math.max(
+          0,
+          (W - L.w - 2 * SCREEN_INSET) / (2 * Math.max(1, L.w + gap))
+        );
         if (!placed) {
           drag.off = stripEdge;
           placed = true;
@@ -487,7 +492,10 @@ export default function ArcGallery({
       };
       gap = phone ? 14 : portrait ? 18 : 22;
       stripOffset = H * 0.075; // в полноэкранном режиме полоса чуть ниже центра
-      stripEdge = Math.max(0, (W - L.w) / (2 * Math.max(1, L.w + gap)));
+      stripEdge = Math.max(
+        0,
+        (W - L.w - 2 * SCREEN_INSET) / (2 * Math.max(1, L.w + gap))
+      );
       if (!placed) {
         drag.off = stripEdge;
         placed = true;

@@ -45,15 +45,18 @@ uniform float uPhotoAspect;
 uniform float uPar;
 uniform float uSplit;
 uniform float uReveal;
+uniform float uFit;
 in vec2 vUv;
 in float vBack;
 out vec4 o;
 
-// Фото, вписанное в рамку, сдвигается параллаксом
+// Фото, вписанное в рамку, сдвигается параллаксом.
+// uFit — запас «зума»: 1.38 для фото (место под параллакс),
+// 1.0 для карточек-постеров — текстура maps 1:1, без обрезки.
 vec2 photoUv(vec2 local) {
   float rect = uImg.z / uImg.w;
   vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / uPhotoAspect, 1.0);
-  fit /= 1.38;
+  fit /= uFit;
   return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
 }
 
@@ -185,6 +188,7 @@ export default function ArcGallery({
       radius: u("uRadius"),
       aspect: u("uPhotoAspect"),
       par: u("uPar"),
+      fit: u("uFit"),
     };
 
     // --- текстуры ---
@@ -277,12 +281,54 @@ export default function ArcGallery({
         }
         cx.fillText(items[i].title, pad, h * 0.58);
 
-        // подпись внизу моношрифтом
-        if (items[i].caption) {
-          const capPx = Math.max(11 * dpr, h * 0.032);
-          cx.fillStyle = "rgba(255,255,255,0.55)";
-          cx.font = `400 ${capPx}px ${mono}`;
-          cx.fillText(items[i].caption, pad, h - pad);
+        // идеограмма вместо подписи — в правом нижнем углу
+        const glyph = items[i].glyph;
+        if (glyph) {
+          cx.strokeStyle = "rgba(255,255,255,0.5)";
+          cx.fillStyle = "rgba(255,255,255,0.5)";
+          if (glyph === "react") {
+            // «атом» — три орбиты и ядро
+            const s = h * 0.24;
+            const gx = w - pad - s * 0.5;
+            const gy = h - pad - s * 0.5;
+            cx.lineWidth = Math.max(1, s * 0.06);
+            for (let k = 0; k < 3; k++) {
+              cx.beginPath();
+              cx.ellipse(gx, gy, s * 0.5, s * 0.19, (k * Math.PI) / 3, 0, Math.PI * 2);
+              cx.stroke();
+            }
+            cx.beginPath();
+            cx.arc(gx, gy, s * 0.09, 0, Math.PI * 2);
+            cx.fill();
+          } else if (glyph === "git") {
+            // мини-граф ветвлений
+            const s = h * 0.26;
+            const gx = w - pad - s;
+            const gy = h - pad - s;
+            cx.lineWidth = Math.max(1, s * 0.07);
+            cx.beginPath();
+            cx.moveTo(gx + s * 0.2, gy + s * 0.9);
+            cx.lineTo(gx + s * 0.2, gy + s * 0.1);
+            cx.moveTo(gx + s * 0.2, gy + s * 0.6);
+            cx.lineTo(gx + s * 0.8, gy + s * 0.35);
+            cx.lineTo(gx + s * 0.8, gy + s * 0.1);
+            cx.stroke();
+            const dot = (x, y) => {
+              cx.beginPath();
+              cx.arc(x, y, s * 0.09, 0, Math.PI * 2);
+              cx.fill();
+            };
+            dot(gx + s * 0.2, gy + s * 0.9);
+            dot(gx + s * 0.2, gy + s * 0.1);
+            dot(gx + s * 0.8, gy + s * 0.1);
+          } else {
+            // текстовый глиф: </>, { }, {;}, λ, ≈, {T}
+            const gs = h * 0.22;
+            cx.textAlign = "right";
+            cx.font = `500 ${gs}px ${mono}`;
+            cx.fillText(glyph, w - pad, h - pad * 0.85);
+            cx.textAlign = "left";
+          }
         }
 
         gl.bindTexture(gl.TEXTURE_2D, photoTexs[i]);
@@ -464,6 +510,8 @@ export default function ArcGallery({
       gl.uniform1i(loc.photo, 1);
       gl.uniform4f(loc.img, 0, L.top, L.w, L.img);
       gl.uniform1f(loc.radius, 10);
+      // фото — с запасом под параллакс; карточки-постеры — ровно 1:1, без обрезки
+      gl.uniform1f(loc.fit, termCards ? 1.0 : 1.38);
 
       const { parallax: parP } = paramsRef.current;
       const midY = H * 0.075;
@@ -485,7 +533,11 @@ export default function ArcGallery({
         if (reveal <= 0) continue;
 
         gl.uniform1f(loc.reveal, reveal);
-        gl.uniform1f(loc.par, reduced ? 0 : clamp(cx / (W * 0.5), -1.4, 1.4) * parP);
+        // у карточек-постеров параллакса нет — текстура и так на всю рамку
+        gl.uniform1f(
+          loc.par,
+          termCards || reduced ? 0 : clamp(cx / (W * 0.5), -1.4, 1.4) * parP
+        );
         gl.uniform1f(
           loc.aspect,
           photos[item].naturalWidth

@@ -2,20 +2,20 @@ import ArcGallery from "./ArcGallery.jsx";
 
 /*
  * Витрина «Стек» — WebGL-лента технологий.
- * Карточки-постеры: индекс, термин (Space Grotesk), подпись, точечный паттерн.
+ * Карточки-постеры: индекс, термин (Space Grotesk), идеограмма-глиф, точечный паттерн.
  * Когда появятся реальные работы — переключите режим на фото-проекты
  * (уберите termCards, добавьте image/href в элементы).
  */
 
 const TERMS = [
-  { title: "HTML", caption: "структура страниц" },
-  { title: "CSS", caption: "стили и сетки" },
-  { title: "JavaScript", caption: "логика и интерактив" },
-  { title: "Python", caption: "скрипты и автоматизация" },
-  { title: "React", caption: "компонентный фронтенд" },
-  { title: "Tailwind", caption: "утилитарные стили" },
-  { title: "TypeScript", caption: "строгие типы" },
-  { title: "Git", caption: "версии и история кода" },
+  { title: "HTML", glyph: "</>" },
+  { title: "CSS", glyph: "{ }" },
+  { title: "JavaScript", glyph: "{;}" },
+  { title: "Python", glyph: "λ" },
+  { title: "React", glyph: "react" },
+  { title: "Tailwind", glyph: "≈" },
+  { title: "TypeScript", glyph: "{T}" },
+  { title: "Git", glyph: "git" },
 ];
 
 export default function Showcase() {

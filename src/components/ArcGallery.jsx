@@ -359,6 +359,7 @@ export default function ArcGallery({
     let dpr = 1;
     let L = { w: 0, h: 0, img: 0, top: 0, name: 0, cap: 0, wrap: 0 };
     let gap = 0;
+    let stripOffset = 0; // смещение центра полосы от центра секции
 
     const paintText = (i) => {
       if (dead) return;
@@ -454,14 +455,17 @@ export default function ArcGallery({
       const imgH = panelW / ratio;
 
       // Режим «понятий»: карточка занимает всю панель — без места под заголовок/подпись.
-      // Секция плотная: высота = карточка + поля сверху/снизу, без экрана пустоты.
+      // Секция плотная, но снизу — запас воздуха.
       if (termCards) {
         L = { w: panelW, h: imgH, img: imgH, top: 0, name: 0, cap: 0, wrap: panelW * 0.8 };
         gap = phone ? 14 : portrait ? 18 : 22;
-        const denseH = Math.round(L.h + 96); // 48px сверху и снизу
+        const padTop = 48;
+        const padBottom = 128; // снизу свободного места побольше
+        const denseH = Math.round(L.h + padTop + padBottom);
         if (host.style.height !== `${denseH}px`) host.style.height = `${denseH}px`;
         H = denseH;
         canvas.height = Math.round(H * dpr);
+        stripOffset = (padTop - padBottom) / 2;
         paintAll();
         return;
       }
@@ -476,6 +480,7 @@ export default function ArcGallery({
         wrap,
       };
       gap = phone ? 14 : portrait ? 18 : 22;
+      stripOffset = H * 0.075; // в полноэкранном режиме полоса чуть ниже центра
       paintAll();
     };
 
@@ -503,7 +508,8 @@ export default function ArcGallery({
         drag.off += drag.vel * dt;
         drag.vel *= Math.exp(-dt * 2.2);
       }
-      const target = drag.off;
+      // лента конечная: целимся в пределах [первая..последняя] карточка
+      const target = Math.min(count - 1, Math.max(0, drag.off));
       if (!init) {
         pos.x = target;
         init = true;
@@ -542,8 +548,7 @@ export default function ArcGallery({
       gl.uniform1f(loc.fit, termCards ? 1.0 : 1.38);
 
       const { parallax: parP } = paramsRef.current;
-      // в плотной секции полоса центрирована, в полноэкранной — чуть ниже центра
-      const midY = termCards ? 0 : H * 0.075;
+      const midY = stripOffset;
       hover = -1;
       hits.length = 0;
       let cursorMoved = false;
@@ -551,8 +556,13 @@ export default function ArcGallery({
 
       const base = Math.floor(pos.x);
       const span = Math.ceil((W / 2 + L.w) / stride) + 1;
-      for (let i = base - span; i <= base + span; i++) {
-        const item = ((i % count) + count) % count;
+      // конечная лента: индексы в пределах 0..count-1, без зацикливания
+      for (
+        let i = Math.max(0, base - span);
+        i <= Math.min(count - 1, base + span);
+        i++
+      ) {
+        const item = i;
         const cx = (i - pos.x) * stride;
         if (Math.abs(cx) > W / 2 + L.w) continue;
 
@@ -686,7 +696,7 @@ export default function ArcGallery({
     // Полоса карточек: листаем только когда курсор над ней, остальное — скролл страницы
     const inStrip = (clientY) => {
       const r = host.getBoundingClientRect();
-      const stripY = r.top + r.height / 2 + (termCards ? 0 : H * 0.075); // центр полосы (midY)
+      const stripY = r.top + r.height / 2 + stripOffset; // центр полосы
       return Math.abs(clientY - stripY) < L.h / 2 + 10;
     };
     const onMove = (e) => {
@@ -726,6 +736,8 @@ export default function ArcGallery({
       }
       const stride = Math.max(1, L.w + gap);
       drag.off -= dx / stride;
+      // резиновые края: чуть дальше последней карточки не утащишь
+      drag.off = Math.max(-0.15, Math.min(count - 1 + 0.15, drag.off));
       const v = -dx / stride / Math.max(0.008, (now - drag.t) / 1000);
       drag.v += (v - drag.v) * 0.35;
       drag.x = e.clientX;
@@ -755,10 +767,14 @@ export default function ArcGallery({
     };
     const onWheel = (e) => {
       if (reduced || !inStrip(e.clientY)) return;
-      e.preventDefault();
       const mult = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
       const delta =
         (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * mult;
+      // лента конечная: на краях отдаём скролл странице
+      if ((drag.off <= 0.01 && delta < 0) || (drag.off >= count - 1 - 0.01 && delta > 0)) {
+        return;
+      }
+      e.preventDefault();
       drag.vel = 0;
       drag.off += (delta / Math.max(1, L.w + gap)) * 0.9;
       wake();

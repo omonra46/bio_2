@@ -140,7 +140,6 @@ export default function PendulumHero({
   tagline,
   ctaLabel = "Обсудить проект",
   ctaHref = "#contacts",
-  charm = "/charm.webp",
   autoplay = true,
   className,
 }) {
@@ -150,12 +149,9 @@ export default function PendulumHero({
   const ropeMainRef = useRef(null);
   const ropeShadowRef = useRef(null);
   const ropeHighlightRef = useRef(null);
-  const charmBoxRef = useRef(null);
-  const charmRef = useRef(null);
 
   const [faces, setFaces] = useState({ L: 0, R: 0 });
   const [fit, setFit] = useState(null);
-  const [viewport, setViewport] = useState({ w: 0, h: 0 });
 
   const store = useRef({
     s: { a1: -0.5, w1: 0, a2: -0.5, w2: 0 },
@@ -226,7 +222,6 @@ export default function PendulumHero({
         store.current.w = w;
         store.current.h = h;
         setFit(f);
-        setViewport({ w, h });
       }
     };
     measure();
@@ -283,7 +278,7 @@ export default function PendulumHero({
       const fit = O.fit;
       if (!w || !h || !fit || !inView) return;
 
-      const { L, p: pivot, charm: charmW } = ropeLayout(w, h, O.reduced);
+      const { L, p: pivot } = ropeLayout(w, h, O.reduced);
       const s = O.s;
       const elapsed = (now - O.t0) / 1000;
 
@@ -369,13 +364,6 @@ export default function PendulumHero({
         }
       }
 
-      // брелок на конце шнура
-      const box = charmBoxRef.current;
-      const charmEl = charmRef.current;
-      if (box && charmEl) {
-        box.style.transform = `translate(${(ex - charmW / 2).toFixed(2)}px,${(ey - charmW * 0.012).toFixed(2)}px)`;
-        charmEl.style.transform = `rotate(${(-s.a2).toFixed(5)}rad)`;
-      }
     };
     raf = requestAnimationFrame(frame);
     return () => {
@@ -400,53 +388,6 @@ export default function PendulumHero({
     return s.w1 !== 0 ? Math.sign(s.w1) : -Math.sign(s.a1 || 1);
   };
 
-  const onCharmDown = (e) => {
-    const O = store.current;
-    if (!O.w) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const { p } = ropeLayout(O.w, O.h, O.reduced);
-    const pt = local(e);
-    const angle = angleFrom(p, pt);
-    O.drag = {
-      id: e.pointerId,
-      to: angle,
-      hist: [[performance.now(), angle]],
-      moved: 0,
-      x0: pt[0],
-      y0: pt[1],
-    };
-    O.lastUser = performance.now();
-  };
-  const onCharmMove = (e) => {
-    const O = store.current;
-    const D = O.drag;
-    if (!D || D.id !== e.pointerId) return;
-    const { p } = ropeLayout(O.w, O.h, O.reduced);
-    const pt = local(e);
-    const angle = Math.max(-1.2, Math.min(1.2, angleFrom(p, pt)));
-    D.to = angle;
-    D.moved = Math.max(D.moved, Math.hypot(pt[0] - D.x0, pt[1] - D.y0));
-    const now = performance.now();
-    D.hist.push([now, angle]);
-    while (D.hist.length > 2 && now - D.hist[0][0] > 90) D.hist.shift();
-    O.lastUser = now;
-  };
-  const onCharmUp = (e) => {
-    const O = store.current;
-    const D = O.drag;
-    if (!D || D.id !== e.pointerId) return;
-    O.drag = null;
-    O.lastUser = performance.now();
-    if (D.moved < 6) {
-      kick(tugDir(), 0.75);
-      return;
-    }
-    const first = D.hist[0];
-    const last = D.hist[D.hist.length - 1];
-    const dt = (last[0] - first[0]) / 1000;
-    if (dt > 0.008) O.s.w1 = Math.max(-3.2, Math.min(3.2, (last[1] - first[1]) / dt));
-  };
-
   // лёгкий толчок при движении мыши рядом со шнуром
   const onRootMove = (e) => {
     const O = store.current;
@@ -467,18 +408,6 @@ export default function PendulumHero({
     O.s.w1 += Math.max(-0.12, Math.min(0.12, (dx / L) * 1.6));
     O.lastUser = now;
   };
-
-  const onCharmKey = (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      kick(e.key === "ArrowLeft" ? -1 : 1, 0.6);
-    } else if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      kick(tugDir(), 0.75);
-    }
-  };
-
-  const { charm: V } = ropeLayout(viewport.w || 1440, viewport.h || 900, false);
 
   const renderFace = (side) => {
     const isLeft = side === "L";
@@ -543,23 +472,6 @@ export default function PendulumHero({
         <line ref={ropeMainRef} stroke="#7d7870" strokeWidth={2} strokeLinecap="round" />
         <line ref={ropeHighlightRef} stroke="rgba(255,255,255,.3)" strokeWidth={0.8} strokeLinecap="round" />
       </svg>
-
-      <div ref={charmBoxRef} className="pwh-charmbox" style={{ width: V, height: V * 1.2167 }}>
-        <button
-          ref={charmRef}
-          type="button"
-          className="pwh-charm"
-          aria-label="Потяните бирку, чтобы перевернуть страницу"
-          onPointerDown={onCharmDown}
-          onPointerMove={onCharmMove}
-          onPointerUp={onCharmUp}
-          onPointerCancel={onCharmUp}
-          onKeyDown={onCharmKey}
-          style={{ width: V, height: V * 1.2167 }}
-        >
-          <img src={charm} alt="" width={Math.round(V)} height={Math.round(V * 1.2167)} draggable={false} />
-        </button>
-      </div>
 
       <p
         style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: 0 }}

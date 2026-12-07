@@ -13,7 +13,6 @@ export default function Hero() {
         tagline="Сайты и приложения под ключ. Расскажите идею — напишу код."
         ctaLabel="Обсудить проект"
         ctaHref="#contacts"
-        charm="/charm.webp"
         height="100svh"
       />
     </div>

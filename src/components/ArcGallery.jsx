@@ -466,6 +466,12 @@ export default function ArcGallery({
         H = denseH;
         canvas.height = Math.round(H * dpr);
         stripOffset = (padTop - padBottom) / 2;
+        // лента стартует от левого края экрана
+        stripEdge = Math.max(0, (W - L.w) / (2 * Math.max(1, L.w + gap)));
+        if (!placed) {
+          drag.off = stripEdge;
+          placed = true;
+        }
         paintAll();
         return;
       }
@@ -481,6 +487,11 @@ export default function ArcGallery({
       };
       gap = phone ? 14 : portrait ? 18 : 22;
       stripOffset = H * 0.075; // в полноэкранном режиме полоса чуть ниже центра
+      stripEdge = Math.max(0, (W - L.w) / (2 * Math.max(1, L.w + gap)));
+      if (!placed) {
+        drag.off = stripEdge;
+        placed = true;
+      }
       paintAll();
     };
 
@@ -489,6 +500,8 @@ export default function ArcGallery({
     let last = performance.now();
     let visible = true;
     let init = false;
+    let stripEdge = 0; // отступ в «карточках»: лента начинается от края экрана
+    let placed = false; // начальная позиция выставлена
     const pos = { x: 0, v: 0 }; // позиция ленты (пружина)
     const bend = { x: 0, v: 0 }; // изгиб дуги (пружина, следует за скоростью)
     const drag = { off: 0, vel: 0, down: false, x: 0, t: 0, v: 0, moved: 0, id: -1 };
@@ -508,8 +521,11 @@ export default function ArcGallery({
         drag.off += drag.vel * dt;
         drag.vel *= Math.exp(-dt * 2.2);
       }
-      // лента конечная: целимся в пределах [первая..последняя] карточка
-      const target = Math.min(count - 1, Math.max(0, drag.off));
+      // лента конечная: от левого края экрана до правого
+      const target = Math.min(
+        count - 1 - stripEdge,
+        Math.max(stripEdge, drag.off)
+      );
       if (!init) {
         pos.x = target;
         init = true;
@@ -736,8 +752,11 @@ export default function ArcGallery({
       }
       const stride = Math.max(1, L.w + gap);
       drag.off -= dx / stride;
-      // резиновые края: чуть дальше последней карточки не утащишь
-      drag.off = Math.max(-0.15, Math.min(count - 1 + 0.15, drag.off));
+      // резиновые края: чуть дальше края экрана не утащишь
+      drag.off = Math.max(
+        stripEdge - 0.15,
+        Math.min(count - 1 - stripEdge + 0.15, drag.off)
+      );
       const v = -dx / stride / Math.max(0.008, (now - drag.t) / 1000);
       drag.v += (v - drag.v) * 0.35;
       drag.x = e.clientX;
@@ -771,7 +790,10 @@ export default function ArcGallery({
       const delta =
         (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * mult;
       // лента конечная: на краях отдаём скролл странице
-      if ((drag.off <= 0.01 && delta < 0) || (drag.off >= count - 1 - 0.01 && delta > 0)) {
+      if (
+        (drag.off <= stripEdge + 0.01 && delta < 0) ||
+        (drag.off >= count - 1 - stripEdge - 0.01 && delta > 0)
+      ) {
         return;
       }
       e.preventDefault();

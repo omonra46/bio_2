@@ -434,7 +434,15 @@ export default function ArcGallery({
 
       const phone = W < 640;
       const portrait = !phone && W < 1024 && H > W;
-      const panelW = phone
+      // В режиме «понятий» ширина панели не зависит от высоты экрана —
+      // секция сама подстраивается под карточку, а не наоборот
+      const panelW = termCards
+        ? phone
+          ? Math.min(W * 0.8, 380)
+          : portrait
+          ? Math.min(W * 0.64, 560)
+          : Math.min(W * 0.36, 600)
+        : phone
         ? Math.min(W * 0.8, 380)
         : portrait
         ? Math.min(W * 0.64, 560)
@@ -445,10 +453,15 @@ export default function ArcGallery({
       const top = name * 1.6;
       const imgH = panelW / ratio;
 
-      // Режим «понятий»: карточка занимает всю панель — без места под заголовок/подпись
+      // Режим «понятий»: карточка занимает всю панель — без места под заголовок/подпись.
+      // Секция плотная: высота = карточка + поля сверху/снизу, без экрана пустоты.
       if (termCards) {
         L = { w: panelW, h: imgH, img: imgH, top: 0, name: 0, cap: 0, wrap: panelW * 0.8 };
         gap = phone ? 14 : portrait ? 18 : 22;
+        const denseH = Math.round(L.h + 96); // 48px сверху и снизу
+        if (host.style.height !== `${denseH}px`) host.style.height = `${denseH}px`;
+        H = denseH;
+        canvas.height = Math.round(H * dpr);
         paintAll();
         return;
       }
@@ -529,7 +542,8 @@ export default function ArcGallery({
       gl.uniform1f(loc.fit, termCards ? 1.0 : 1.38);
 
       const { parallax: parP } = paramsRef.current;
-      const midY = H * 0.075;
+      // в плотной секции полоса центрирована, в полноэкранной — чуть ниже центра
+      const midY = termCards ? 0 : H * 0.075;
       hover = -1;
       hits.length = 0;
       let cursorMoved = false;
@@ -672,7 +686,7 @@ export default function ArcGallery({
     // Полоса карточек: листаем только когда курсор над ней, остальное — скролл страницы
     const inStrip = (clientY) => {
       const r = host.getBoundingClientRect();
-      const stripY = r.top + r.height / 2 + H * 0.075; // центр полосы (midY)
+      const stripY = r.top + r.height / 2 + (termCards ? 0 : H * 0.075); // центр полосы (midY)
       return Math.abs(clientY - stripY) < L.h / 2 + 10;
     };
     const onMove = (e) => {

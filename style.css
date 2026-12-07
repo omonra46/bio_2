@@ -148,6 +148,17 @@ body {
 }
 
 /* ===== Работы ===== */
+.works__empty {
+  text-align: center;
+  padding: 60px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.works__empty-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+
+.works__empty-text { color: var(--text-muted); }
+
 .works__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));

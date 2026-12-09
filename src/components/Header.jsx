@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 const LINKS = [
+  { href: "#services", label: "Услуги" },
   { href: "#about", label: "Обо мне" },
-  { href: "#works", label: "Работы" },
   { href: "#contacts", label: "Контакты" },
 ];
 

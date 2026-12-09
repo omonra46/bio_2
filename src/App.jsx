@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import Services from "./components/Services.jsx";
 import About from "./components/About.jsx";
-import Works from "./components/Works.jsx";
-import Showcase from "./components/Showcase.jsx";
 import Contacts from "./components/Contacts.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -31,9 +30,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Services />
         <About />
-        <Works />
-        <Showcase />
         <Contacts />
       </main>
       <Footer />

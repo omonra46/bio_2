@@ -7,12 +7,12 @@ export default function Hero() {
   return (
     <div id="hero">
       <PendulumHero
-        brand="omonra"
+        brand="mm6"
         questions={QUESTIONS}
         answers={ANSWERS}
         tagline="Сайты и приложения под ключ. Расскажите идею — напишу код."
         ctaLabel="Обсудить проект"
-        ctaHref="#contacts"
+        ctaHref="https://t.me/mm6_hello"
         height="100svh"
       />
     </div>

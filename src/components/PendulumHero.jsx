@@ -134,12 +134,12 @@ const ArrowIcon = () => (
 
 export default function PendulumHero({
   height = "100svh",
-  brand = "omonra",
+  brand = "mm6",
   questions,
   answers,
   tagline,
   ctaLabel = "Обсудить проект",
-  ctaHref = "#contacts",
+  ctaHref = "https://t.me/mm6_hello",
   autoplay = true,
   className,
 }) {
@@ -439,7 +439,14 @@ export default function PendulumHero({
         </h1>
         <div className="pwh-foot pwh-fade">
           <p className="pwh-tagline">{tagline}</p>
-          <a className="pwh-cta" href={ctaHref} tabIndex={tab} style={{ background: color, color: bg }}>
+          <a
+            className="pwh-cta"
+            href={ctaHref}
+            target={ctaHref.startsWith("http") ? "_blank" : undefined}
+            rel={ctaHref.startsWith("http") ? "noreferrer" : undefined}
+            tabIndex={tab}
+            style={{ background: color, color: bg }}
+          >
             {ctaLabel}
             <ArrowIcon />
           </a>

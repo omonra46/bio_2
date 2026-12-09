@@ -3,7 +3,6 @@ import { useState } from "react";
 const LINKS = [
   { href: "#services", label: "Услуги" },
   { href: "#about", label: "Обо мне" },
-  { href: "#contacts", label: "Контакты" },
 ];
 
 export default function Header() {
@@ -13,7 +12,7 @@ export default function Header() {
     <header className="sticky top-0 z-10 border-b border-[#262626] bg-black/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1000px] items-center justify-between px-5 py-4">
         <a href="#hero" className="font-extrabold text-white no-underline">
-          omonra
+          mm6
         </a>
 
         {/* Мобильный бургер */}

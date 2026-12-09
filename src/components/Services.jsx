@@ -231,7 +231,9 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
         </h3>
         <p className="mt-4 text-base leading-relaxed text-white/60">{description}</p>
         <a
-          href="#contacts"
+          href="https://t.me/mm6_hello"
+          target="_blank"
+          rel="noreferrer"
           className="mt-7 inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-sm text-[#f5f5f5] transition-colors hover:bg-[#f5f5f5] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           {cta}

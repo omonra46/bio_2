@@ -103,6 +103,86 @@ function BotVisual() {
   );
 }
 
+const RKO_STEPS = [
+  { label: "Разбор условий и тарифов", value: "Простым языком" },
+  { label: "Подготовка заявки", value: "Вместе" },
+  { label: "Подача документов", value: "Пошагово" },
+  { label: "Подключение РКО", value: "Без суеты" },
+];
+
+function RkoVisual() {
+  return (
+    <div className="relative mt-14 w-[min(400px,80vw)]">
+      <div className="absolute -right-1 -top-20 z-10 rounded-[10px] border border-white/10 bg-black px-5 py-4 text-white shadow-2xl md:-right-10">
+        <div className="font-[Space_Grotesk] text-2xl font-light leading-none tracking-tight">ИП и малый бизнес</div>
+        <p className="mt-2 text-[13px] text-white/50">помощь с подключением</p>
+      </div>
+
+      <div className="rounded-xl border border-white/15 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
+        <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
+          <p className="pb-3 text-sm">Понятный план подключения</p>
+          <ul>
+            {RKO_STEPS.map((step) => (
+              <li key={step.label} className="flex flex-col gap-2 border-t border-black/[0.07] py-2.5 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <span className="flex items-center gap-2 text-black/65">
+                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-black text-white">
+                    <CheckIcon />
+                  </span>
+                  {step.label}
+                </span>
+                <span className="shrink-0 pl-6 text-black sm:pl-0 sm:text-right">{step.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AiVideoVisual() {
+  return (
+    <div className="flex w-[min(440px,80vw)] items-center justify-center gap-4 sm:gap-6">
+      <div className="aspect-[9/16] w-[120px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[150px]">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-[#f5f5f5] p-3 text-black">
+          <div className="flex items-center justify-between text-[9px] font-semibold tracking-[0.16em]">
+            <span>AI / VIDEO</span>
+            <span>9:16</span>
+          </div>
+          <div className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black text-white shadow-lg">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-4" aria-hidden="true">
+              <path d="m8 5 11 7-11 7V5Z" />
+            </svg>
+          </div>
+          <div className="mt-auto">
+            <p className="text-xs font-semibold">Ваш продукт</p>
+            <div className="mt-2 h-1 w-full rounded-full bg-black/15" />
+            <div className="mt-1.5 h-1 w-2/3 rounded-full bg-black/15" />
+          </div>
+        </div>
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <p className="text-sm text-white/85">Ролик под вашу задачу</p>
+        <div className="mt-4 space-y-2.5">
+          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2.5">
+            <p className="text-xs text-white">Истории</p>
+            <p className="mt-0.5 text-[11px] text-white/45">Вертикальный формат</p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2.5">
+            <p className="text-xs text-white">Реклама</p>
+            <p className="mt-0.5 text-[11px] text-white/45">Акцент на продукте</p>
+          </div>
+        </div>
+        <p className="mt-4 flex items-center gap-2 text-[11px] text-white/50">
+          <span className="rounded bg-[#f5f5f5] px-1.5 py-0.5 text-black">1 день</span>
+          на готовый ролик
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false }) {
   return (
     <article className={`reveal grid w-full items-center gap-10 lg:gap-14 ${reverse ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"}`}>
@@ -141,7 +221,7 @@ export default function Services() {
             Услуги
           </h2>
           <p className="reveal mt-2 max-w-2xl text-lg text-[#a3a3a3]">
-            Я начинающий разработчик — поэтому цены честные и низкие, а опыт есть по каждому пункту.
+            Веб-разработка, помощь с РКО и ИИ-видео — обсудим задачу и подберём понятный формат работы.
           </p>
         </div>
 
@@ -159,6 +239,21 @@ export default function Services() {
             description="Приём заявок, напоминания, рассылки, кнопки и меню. Соберу бота под вашу задачу — без лишнего функционала и лишних трат."
             cta="Обсудить бота"
             visual={<BotVisual />}
+            reverse
+          />
+          <FeatureRow
+            eyebrow="Для малого бизнеса и ИП"
+            title="Подключение РКО"
+            description="Помогу с расчётно-кассовым обслуживанием для малого и начинающего бизнеса или ИП. Разберём условия, подготовим заявку и пройдём подключение без лишней бюрократии."
+            cta="Обсудить подключение"
+            visual={<RkoVisual />}
+          />
+          <FeatureRow
+            eyebrow="Истории и реклама"
+            title="ИИ-видео"
+            description="Создам короткие ИИ-видео для историй и рекламы: вертикальный формат, динамичный монтаж и акцент на вашем продукте. От идеи и сценария до готового ролика."
+            cta="Обсудить видео"
+            visual={<AiVideoVisual />}
             reverse
           />
         </div>

@@ -45,12 +45,7 @@ const WEBSITE_STEPS = [
 
 function WebsiteVisual() {
   return (
-    <div className="relative mt-14 w-[min(380px,78vw)]">
-      <div className="absolute -right-1 -top-20 z-10 rounded-[10px] border border-white/10 bg-black px-5 py-4 text-white shadow-2xl md:-right-10">
-        <div className="font-[Space_Grotesk] text-4xl font-light leading-none tracking-tight">2 000 ₽</div>
-        <p className="mt-2 text-[13px] text-white/50">фиксированная стоимость</p>
-      </div>
-
+    <div className="relative w-[min(380px,78vw)]">
       <div className="rounded-xl border border-white/15 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
         <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
           <p className="pb-3 text-sm">Ваш новый сайт</p>
@@ -95,10 +90,6 @@ function BotVisual() {
         <span>2</span>
       </div>
 
-      <p className="mt-4 flex items-center gap-2 text-[13px] leading-5 text-white/65">
-        <span className="shrink-0 rounded bg-[#f5f5f5] px-1.5 py-0.5 text-[11px] text-black">700 ₽</span>
-        фиксированная стоимость, без скрытых доплат
-      </p>
     </div>
   );
 }
@@ -183,6 +174,50 @@ function AiVideoVisual() {
   );
 }
 
+function ContactBanner() {
+  return (
+    <aside className="reveal relative overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-6 py-8 sm:px-8 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:px-10 md:py-10" aria-label="Стоимость и контакты">
+      <VisualPattern />
+      <div className="relative">
+        <p className="flex items-center gap-2 text-sm text-white/50">
+          <span className="h-px w-5 bg-white/35" aria-hidden="true" />
+          Обсудим ваш проект
+        </p>
+        <h3 className="mt-4 font-[Space_Grotesk] text-[clamp(28px,4vw,42px)] font-normal leading-tight tracking-[-0.03em] text-[#f5f5f5]">
+          Цена договорная
+        </h3>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
+          Стоимость зависит от задачи и объёма работы. Напишите — обсудим детали и заранее согласуем цену.
+        </p>
+      </div>
+
+      <a
+        href="https://t.me/mm6_hello"
+        target="_blank"
+        rel="noreferrer"
+        className="group relative mt-7 flex min-w-0 items-center justify-between gap-5 rounded-xl bg-[#f5f5f5] px-5 py-4 text-black transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0 md:min-w-[280px]"
+        aria-label="Написать в Telegram: @mm6_hello"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5" aria-hidden="true">
+              <path d="m21 3-7.5 18-4.2-7.8L3 9.6 21 3Z" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="m9.3 13.2 4.5-4.5" strokeLinecap="round" />
+            </svg>
+          </span>
+          <span className="min-w-0">
+            <span className="block text-xs text-black/50">Telegram</span>
+            <span className="mt-0.5 block truncate font-[Space_Grotesk] text-xl tracking-tight">@mm6_hello</span>
+          </span>
+        </span>
+        <span className="transition-transform duration-300 group-hover:translate-x-1">
+          <ArrowIcon />
+        </span>
+      </a>
+    </aside>
+  );
+}
+
 function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false }) {
   return (
     <article className={`reveal grid w-full items-center gap-10 lg:gap-14 ${reverse ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"}`}>
@@ -256,6 +291,10 @@ export default function Services() {
             visual={<AiVideoVisual />}
             reverse
           />
+        </div>
+
+        <div className="mt-20 md:mt-24">
+          <ContactBanner />
         </div>
       </div>
     </section>

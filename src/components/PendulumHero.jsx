@@ -157,8 +157,7 @@ export default function PendulumHero({
     s: { a1: -0.5, w1: 0, a2: -0.5, w2: 0 },
     faces: { L: 0, R: 0 },
     nextFace: "R", // порядок смены: сначала тёмная (R), потом светлая (L)
-    lastSide: null,
-    sideReady: false,
+    lastSign: 0, // знак угла на прошлом кадре — ловим проход через центр
     w: 0,
     h: 0,
     fit: null,
@@ -305,26 +304,22 @@ export default function PendulumHero({
       if (steps >= 40) acc = 0;
 
       const angle = s.a1;
-      const side = hiddenSide(angle, span);
       let changed = false;
 
-      // Смена фразы на каждом пролёте мимо текста:
-      // шнур вышел из текстовой зоны — меняем следующую сторону (R, затем L, по очереди)
-      if (!O.sideReady) {
-        O.lastSide = side;
-        O.sideReady = true;
-      } else {
-        if (side && side !== O.lastSide) {
-          if (O.nextFace === "R") {
-            O.faces = { ...O.faces, R: (O.faces.R + 1) % O.nq };
-          } else {
-            O.faces = { ...O.faces, L: (O.faces.L + 1) % O.na };
-          }
-          O.nextFace = O.nextFace === "R" ? "L" : "R";
-          changed = true;
+      // Смена фразы при каждом проходе маятника через центр:
+      // знак угла сменился — меняем следующую сторону (R, затем L, по очереди).
+      // Надёжно при любой амплитуде — не зависит от ширины текстовой зоны.
+      const sign = Math.sign(angle);
+      if (sign !== 0 && O.lastSign !== 0 && sign !== O.lastSign) {
+        if (O.nextFace === "R") {
+          O.faces = { ...O.faces, R: (O.faces.R + 1) % O.nq };
+        } else {
+          O.faces = { ...O.faces, L: (O.faces.L + 1) % O.na };
         }
-        O.lastSide = side;
+        O.nextFace = O.nextFace === "R" ? "L" : "R";
+        changed = true;
       }
+      O.lastSign = sign;
       if (changed) setFaces({ ...O.faces });
 
       // длина шнура с анимацией появления

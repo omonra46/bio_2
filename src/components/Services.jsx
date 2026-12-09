@@ -33,17 +33,17 @@ function Pattern({ type, children }) {
 function BentoCard({ eyebrow, title, description, price, graphic, className = "" }) {
   return (
     <div
-      className={`group relative flex flex-col overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/10 ${className}`}
+      className={`group relative flex flex-col overflow-hidden rounded-lg bg-[#141414] shadow-sm ring-1 ring-white/15 ${className}`}
     >
-      {/* верх: паттерн */}
-      <div className="relative h-[22rem] shrink-0">{graphic}</div>
+      {/* верх: паттерн — высота адаптивна */}
+      <div className="relative h-[14rem] shrink-0 sm:h-[18rem] lg:h-[22rem]">{graphic}</div>
       {/* низ: стеклянный блок поверх паттерна */}
-      <div className="relative z-20 isolate mt-[-90px] flex min-h-[13rem] flex-col p-8 backdrop-blur-xl">
+      <div className="relative z-20 isolate mt-[-70px] flex min-h-[13rem] flex-col p-6 backdrop-blur-xl sm:p-8">
         <p className="text-xs uppercase tracking-[0.18em] text-white/50">{eyebrow}</p>
-        <h3 className="mt-1 text-2xl font-medium tracking-tight">{title}</h3>
+        <h3 className="mt-1 text-xl font-medium tracking-tight sm:text-2xl">{title}</h3>
         <p className="mt-2 max-w-[600px] text-sm leading-6 text-[#a3a3a3]">{description}</p>
         {price && (
-          <p className="mt-auto pt-4 text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-none tracking-tight">
+          <p className="mt-auto pt-4 text-[clamp(1.75rem,5vw,2.5rem)] font-semibold leading-none tracking-tight">
             {price}
           </p>
         )}

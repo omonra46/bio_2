@@ -1,90 +1,137 @@
-import StepStack from "./StepStack.jsx";
-
 /*
- * Услуги — скролл-сцена Step Stack.
- * Белая карточка при подлёте «заливается» чёрной инверсией.
+ * Услуги — bento-сетка (по мотивам FUIBentoGridDark от KinfeMichael Tariku, MIT).
+ * Две большие карточки услуг с ценами + маленькие ячейки: сроки, честная цена, заказ.
+ * Монохром: вместо фото — тонкие паттерны (сетка, точки, полосы).
  */
 
-const SERVICES = [
-  {
-    title: "ИИ-видео и истории",
-    line: "Сгенерирую видео или историю с помощью ИИ: сценарий, озвучка, картинка — для соцсетей, рекламы или поздравления.",
-    price: "500 ₽",
+// Паттерны для верхней части карточек (ч/б)
+const GRAPHICS = {
+  grid: {
+    backgroundImage:
+      "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)",
+    backgroundSize: "34px 34px",
   },
-  {
-    title: "Бот в Telegram",
-    line: "Напишу бота под вашу задачу: приём заявок, напоминания, рассылки, кнопки и меню.",
-    price: "700 ₽",
+  dots: {
+    backgroundImage: "radial-gradient(rgba(255,255,255,.14) 1.1px, transparent 1.4px)",
+    backgroundSize: "22px 22px",
   },
-  {
-    title: "Сайт",
-    line: "Соберу сайт-визитку, лендинг или портфолио — с адаптивом под телефон и запуском на хостинге.",
-    price: "2 000 ₽",
+  lines: {
+    backgroundImage:
+      "repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0px, rgba(255,255,255,.07) 2px, transparent 2px, transparent 18px)",
   },
-];
+};
 
-function ServiceCard({ index, service }) {
+function Pattern({ type, children }) {
   return (
-    <div className="h-full w-full bg-[var(--step-bg,#ffffff)] text-[var(--step-ink,#000000)] [container-type:size]">
-      <div className="flex h-full flex-col px-[8cqw] pt-[11cqw] pb-[8cqw] font-[Space_Grotesk]">
-        <span className="text-[30cqw] leading-[0.78] font-normal tracking-[-0.07em] text-[var(--step-accent,#000000)]">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className="mt-auto text-[9cqw] leading-[1.02] font-medium tracking-[-0.035em]">
-          {service.title}
-        </span>
-        <span className="mt-[2.5cqw] text-[4.6cqw] leading-[1.35] text-[var(--step-mute,#6e6e73)]">
-          {service.line}
-        </span>
-        <span className="mt-[5cqw] text-[15cqw] leading-[1] font-medium tracking-[-0.04em] text-[var(--step-accent,#000000)]">
-          {service.price}
-        </span>
-        <span className="mt-[6cqw] flex gap-[1.6cqw]">
-          {SERVICES.map((_, i) => (
-            <span
-              key={i}
-              className="h-[1.1cqw] flex-1 rounded-full"
-              style={{
-                background:
-                  i <= index ? "var(--step-accent, #000000)" : "var(--step-track, rgba(10,10,11,0.1))",
-              }}
-            />
-          ))}
-        </span>
+    <div className="absolute inset-0" style={GRAPHICS[type]}>
+      <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_100%,rgba(255,255,255,.08),transparent_70%)]" />
+      {children}
+    </div>
+  );
+}
+
+function BentoCard({ eyebrow, title, description, price, graphic, className = "" }) {
+  return (
+    <div
+      className={`group relative flex flex-col overflow-hidden rounded-lg bg-black shadow-sm ring-1 ring-white/10 ${className}`}
+    >
+      {/* верх: паттерн */}
+      <div className="relative h-[22rem] shrink-0">{graphic}</div>
+      {/* низ: стеклянный блок поверх паттерна */}
+      <div className="relative z-20 isolate mt-[-90px] flex min-h-[13rem] flex-col p-8 backdrop-blur-xl">
+        <p className="text-xs uppercase tracking-[0.18em] text-white/50">{eyebrow}</p>
+        <h3 className="mt-1 text-2xl font-medium tracking-tight">{title}</h3>
+        <p className="mt-2 max-w-[600px] text-sm leading-6 text-[#a3a3a3]">{description}</p>
+        {price && (
+          <p className="mt-auto pt-4 text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-none tracking-tight">
+            {price}
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
 export default function Services() {
-  const steps = SERVICES.map((service, i) => ({
-    label: `Услуга ${i + 1} из ${SERVICES.length}: ${service.title}. ${service.price}`,
-    content: <ServiceCard index={i} service={service} />,
-  }));
-
   return (
-    <div id="services">
-      <StepStack
-        steps={steps}
-        marquee="УСЛУГИ"
-        length={SERVICES.length}
-        tint="#000000"
-        tintInk="#ffffff"
-        marqueeClassName="text-[clamp(5rem,13vw,13rem)] leading-none font-light tracking-[-0.045em] text-white/90"
-        className="bg-black"
-      >
-        <div className="absolute inset-0 bg-black" />
-        <div className="absolute inset-x-[-20%] bottom-0 h-[70svh] bg-[radial-gradient(50%_60%_at_50%_100%,rgba(255,255,255,0.22),rgba(255,255,255,0.06)_50%,transparent_80%)]" />
-
-        {/* шапка сцены */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-[1000px] px-5 pt-20 text-center">
-          <h2 className="reveal text-[clamp(1.5rem,4vw,2.2rem)] font-extrabold">Что я сделаю</h2>
-          <p className="reveal mt-3 text-[#a3a3a3]">
-            Я начинающий разработчик — поэтому цены честные и низкие,
-            <br className="hidden md:block" /> а к каждому заказу отношусь как к первому.
+    <section id="services" className="bg-black px-5 py-[90px]">
+      <div className="mx-auto max-w-[1000px]">
+        {/* заголовок */}
+        <div className="mb-10">
+          <h2 className="reveal font-[Space_Grotesk] text-[clamp(1.8rem,4.5vw,2.75rem)] tracking-tight">
+            Услуги
+          </h2>
+          <p className="reveal mt-2 max-w-2xl text-lg text-[#a3a3a3]">
+            Я начинающий разработчик — поэтому цены честные и низкие, а опыт есть по каждому пункту.
           </p>
         </div>
-      </StepStack>
-    </div>
+
+        {/* bento-сетка */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-6 lg:grid-rows-2">
+          <BentoCard
+            eyebrow="Услуга 01"
+            title="Создание сайта"
+            description="Сайт-визитка, лендинг или портфолио: адаптив под телефон, запуск на хостинге. От идеи до готовой ссылки — сделаю сам и покажу процесс."
+            price="2 000 ₽"
+            graphic={
+              <Pattern type="grid">
+                <span className="absolute bottom-6 left-8 font-[Space_Grotesk] text-[clamp(4rem,10cqw,7rem)] font-bold leading-none text-white/90">
+                  {"</>"}
+                </span>
+              </Pattern>
+            }
+            className="lg:col-span-3 lg:rounded-tl-4xl"
+          />
+
+          <BentoCard
+            eyebrow="Услуга 02"
+            title="Создание Telegram-бота"
+            description="Приём заявок, напоминания, рассылки, кнопки и меню. Бот под вашу задачу — без лишнего функционала и лишних трат."
+            price="700 ₽"
+            graphic={
+              <Pattern type="dots">
+                <span className="absolute bottom-6 left-8 font-[Space_Grotesk] text-[clamp(4rem,10cqw,7rem)] font-bold leading-none text-white/90">
+                  ✈
+                </span>
+              </Pattern>
+            }
+            className="lg:col-span-3 lg:rounded-tr-4xl"
+          />
+
+          <BentoCard
+            eyebrow="Сроки"
+            title="Быстро, не месяцами"
+            description="Сайт: 3–5 дней. Бот: 1–2 дня. ИИ-видео: 1 день. Созваниваемся, фиксируем задачу — и я уже пишу код."
+            graphic={<Pattern type="lines" />}
+            className="lg:col-span-2 lg:rounded-bl-4xl"
+          />
+
+          <BentoCard
+            eyebrow="Почему дёшево"
+            title="Набираю опыт и отзывы"
+            description="Не студия с наценкой, а начинающий разработчик: цена низкая, старание — максимальное. Всё покажу и объясню простым языком."
+            graphic={<Pattern type="dots" />}
+            className="lg:col-span-2"
+          />
+
+          <BentoCard
+            eyebrow="Как заказать"
+            title="Просто напишите"
+            description="Расскажите идею в Telegram — обсудим, я предложу вариант и сроки. Дальше — работа и готовый результат."
+            graphic={
+              <Pattern type="grid">
+                <a
+                  href="#contacts"
+                  className="absolute bottom-6 left-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5"
+                >
+                  Написать →
+                </a>
+              </Pattern>
+            }
+            className="lg:col-span-2 lg:rounded-br-4xl"
+          />
+        </div>
+      </div>
+    </section>
   );
 }

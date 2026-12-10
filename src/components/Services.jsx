@@ -3,8 +3,6 @@
  * от Sajad Entesari (21st.dev, MIT). Адаптация под монохромную тему проекта.
  */
 
-import SpotlightCard from "./SpotlightCard.jsx";
-
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden="true">
@@ -178,7 +176,7 @@ function AiVideoVisual() {
 
 function ContactBanner() {
   return (
-    <SpotlightCard as="aside" className="reveal relative overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-6 py-8 sm:px-8 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:px-10 md:py-10" aria-label="Стоимость и контакты">
+    <aside className="reveal relative overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-6 py-8 sm:px-8 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:px-10 md:py-10" aria-label="Стоимость и контакты">
       <VisualPattern />
       <div className="relative">
         <p className="flex items-center gap-2 text-sm text-white/50">
@@ -216,7 +214,7 @@ function ContactBanner() {
           <ArrowIcon />
         </span>
       </a>
-    </SpotlightCard>
+    </aside>
   );
 }
 
@@ -243,10 +241,10 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
         </a>
       </div>
 
-      <SpotlightCard className={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-5 py-16 lg:aspect-[7/5] lg:px-8 lg:py-0 ${reverse ? "lg:order-1" : ""}`}>
+      <div className={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-5 py-16 lg:aspect-[7/5] lg:px-8 lg:py-0 ${reverse ? "lg:order-1" : ""}`}>
         <VisualPattern />
         <div className="relative">{visual}</div>
-      </SpotlightCard>
+      </div>
     </article>
   );
 }

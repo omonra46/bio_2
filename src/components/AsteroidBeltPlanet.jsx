@@ -1431,15 +1431,16 @@ function AsteroidBeltPlanet({
     renderer.setPixelRatio(1);
     renderer.autoClear = true;
     const software = isSoftwareGL(renderer);
+    // На программном WebGL композиция остаётся полной (камни, пыль, пояс),
+    // но сцена рисуется в меньшем разрешении — дизер это маскирует.
     const built = buildScene(
       renderer,
       paramsRef.current,
       paramsRef,
-      software ? { bakeW: 1024, bakeH: 512, samples: 4 } : void 0
+      software ? { bakeW: 1024, bakeH: 512, samples: 0 } : void 0
     );
-    const still = fixedTime !== void 0 || reduced || software;
-    if (software) root.style.cursor = "default";
-    let quality = 1;
+    const still = fixedTime !== void 0 || reduced;
+    let quality = software ? 0.55 : 1;
     let width = 1;
     let height2 = 1;
     let dpr = 1;
@@ -1572,7 +1573,7 @@ function AsteroidBeltPlanet({
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8);
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9);
       built.step(dt, cssW, cssH);
-      const skip = clock < scrollingUntil && !drag;
+      const skip = !software && clock < scrollingUntil && !drag;
       skipDraw = skip ? !skipDraw : false;
       const hit = shatter && !skipDraw ? built.rockCircle(cssW, cssH) : null;
       if (hit) {
@@ -1604,7 +1605,7 @@ function AsteroidBeltPlanet({
         sampled++;
         if (raw > 26) slowFrames++;
         if (sampled % 60 === 0) {
-          if (slowFrames > 40 && quality > 0.8) quality *= 0.9;
+          if (slowFrames > 40 && quality > (software ? 0.55 : 0.8)) quality *= 0.9;
           slowFrames = 0;
         }
       }

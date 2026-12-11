@@ -1,3 +1,5 @@
+// Стеклянная карточка с бегущим бликом портирована с 21st.dev:
+// Glass Shine Card, автор Dhileep Kumar GM (@dhileepkumargm), MIT.
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
@@ -40,72 +42,85 @@ export default function HelpModal({ open, onClose }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5"
+      className="fixed inset-0 z-50 flex animate-[glass-fade_0.3s_ease-out] items-center justify-center bg-black/80 p-5 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="help-title"
-        className="max-h-[85svh] w-full max-w-[560px] overflow-y-auto rounded-2xl border border-[#262626] bg-[#0a0a0a] p-6 text-white shadow-2xl sm:p-8"
+        className="relative w-full max-w-[560px] animate-[glass-in_0.45s_cubic-bezier(0.23,1,0.32,1)] overflow-hidden rounded-[26px] border border-white/25 bg-white/[0.07] text-white shadow-[inset_2px_1px_6px_rgba(255,255,255,0.18),0_40px_90px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-white/45">Помощь</p>
-            <h2 id="help-title" className="mt-3 text-2xl leading-tight tracking-tight">
-              Сайт работает медленно?
-            </h2>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Закрыть"
-            className="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-transparent text-white/70 transition-colors hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
-            </svg>
-          </button>
+        {/* Монохромные круги-орбы и бегущий блик */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
+          <span className="absolute -right-20 -top-24 size-64 animate-[glass-float_14s_ease-in-out_infinite_alternate] rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.30),rgba(255,255,255,0.05)_55%,transparent_72%)] blur-2xl" />
+          <span className="absolute -bottom-28 -left-24 size-72 animate-[glass-float_18s_ease-in-out_infinite_alternate-reverse] rounded-full bg-[radial-gradient(circle_at_60%_40%,rgba(255,255,255,0.16),rgba(255,255,255,0.03)_60%,transparent_76%)] blur-3xl" />
+          <span className="absolute left-1/2 top-1/3 size-36 -translate-x-1/2 rounded-full border border-white/10" />
+          <span className="absolute left-0 top-0 h-2.5 w-[150%] rotate-[50deg] animate-[glass-shine_10s_infinite] bg-white/50 blur-[30px]" />
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-white/60">
-          Первый экран — это 3D-сцена. Если она тормозит, чаще всего дело в настройках
-          устройства или браузера, а не в самом сайте.
-        </p>
+        <div className="relative max-h-[85svh] overflow-y-auto p-6 sm:p-8">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-white/45">Помощь</p>
+              <h2
+                id="help-title"
+                className="mt-3 bg-gradient-to-r from-white via-white to-white/40 bg-clip-text text-2xl leading-tight tracking-tight text-transparent"
+              >
+                Сайт работает медленно?
+              </h2>
+            </div>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Закрыть"
+              className="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/5 text-white/70 backdrop-blur-md transition-colors hover:border-white/45 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
 
-        <section className="mt-7">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <span className="grid size-6 place-items-center rounded-full bg-white text-[11px] font-bold text-black">ПК</span>
-            Компьютер
-          </h3>
-          <ol className="mt-3 space-y-2.5">
-            {PC_STEPS.map((step, i) => (
-              <li key={step} className="flex gap-3 text-[13px] leading-relaxed text-white/70">
-                <span className="shrink-0 tabular-nums text-white/35">{i + 1}.</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <p className="mt-4 text-sm leading-relaxed text-white/60">
+            Первый экран — это 3D-сцена. Если она тормозит, чаще всего дело в настройках
+            устройства или браузера, а не в самом сайте.
+          </p>
 
-        <section className="mt-6">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <span className="grid size-6 place-items-center rounded-full bg-white text-[11px] font-bold text-black">Т</span>
-            Телефон
-          </h3>
-          <ol className="mt-3 space-y-2.5">
-            {PHONE_STEPS.map((step, i) => (
-              <li key={step} className="flex gap-3 text-[13px] leading-relaxed text-white/70">
-                <span className="shrink-0 tabular-nums text-white/35">{i + 1}.</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <section className="mt-7">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <span className="grid size-6 place-items-center rounded-full border border-white/25 bg-white/10 text-[11px] font-bold text-white backdrop-blur-md">ПК</span>
+              Компьютер
+            </h3>
+            <ol className="mt-3 space-y-2.5">
+              {PC_STEPS.map((step, i) => (
+                <li key={step} className="flex gap-3 text-[13px] leading-relaxed text-white/70">
+                  <span className="shrink-0 tabular-nums text-white/35">{i + 1}.</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        <p className="mt-6 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/40">{NOTE}</p>
+          <section className="mt-6">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <span className="grid size-6 place-items-center rounded-full border border-white/25 bg-white/10 text-[11px] font-bold text-white backdrop-blur-md">Т</span>
+              Телефон
+            </h3>
+            <ol className="mt-3 space-y-2.5">
+              {PHONE_STEPS.map((step, i) => (
+                <li key={step} className="flex gap-3 text-[13px] leading-relaxed text-white/70">
+                  <span className="shrink-0 tabular-nums text-white/35">{i + 1}.</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <p className="mt-6 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/40">{NOTE}</p>
+        </div>
       </div>
     </div>,
     document.body

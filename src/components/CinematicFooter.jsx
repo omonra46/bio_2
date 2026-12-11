@@ -264,6 +264,7 @@ export default function CinematicFooter() {
       <style dangerouslySetInnerHTML={{ __html: FOOTER_CSS }} />
       <div
         ref={wrapperRef}
+        id="contacts"
         className="relative h-screen w-full"
         style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
       >

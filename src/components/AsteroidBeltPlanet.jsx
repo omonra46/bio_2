@@ -733,10 +733,26 @@ function glyphPoints(el, origin, budget) {
 const FOV = 28;
 const BAKE_W = 1536;
 const BAKE_H = 768;
+// Программный рендер (SwiftShader/WARP/llvmpipe) не тянет анимацию этой сцены:
+// для него собираем один статичный кадр в полном качестве.
+const SOFTWARE_GL = /swiftshader|basic render driver|llvmpipe|software|warp/i;
+function isSoftwareGL(renderer) {
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    return SOFTWARE_GL.test(String(name || ""));
+  } catch {
+    return false;
+  }
+}
 function buildKey(p) {
   return [p.seed, p.rocks, p.rockSize, p.dust, p.beltInner, p.beltOuter, p.thickness, p.stars, p.craters, p.maria].join("|");
 }
-function buildScene(renderer, P, paramsRef) {
+function buildScene(renderer, P, paramsRef, opts = {}) {
+  const bakeW = opts.bakeW ?? BAKE_W;
+  const bakeH = opts.bakeH ?? BAKE_H;
+  const samples = opts.samples ?? 2;
   const disposables = [];
   const keep = (x) => {
     disposables.push(x);
@@ -765,7 +781,7 @@ function buildScene(renderer, P, paramsRef) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
   const bakeTarget = keep(
-    new THREE.WebGLRenderTarget(BAKE_W, BAKE_H, {
+    new THREE.WebGLRenderTarget(bakeW, bakeH, {
       type: THREE.HalfFloatType,
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
@@ -781,7 +797,7 @@ function buildScene(renderer, P, paramsRef) {
   {
     const bakeMat = new THREE.ShaderMaterial({
       uniforms: {
-        uSize: { value: new THREE.Vector2(BAKE_W, BAKE_H) },
+        uSize: { value: new THREE.Vector2(bakeW, bakeH) },
         uSeed: { value: P.seed % 97 * 1.618 },
         uCraters: { value: P.craters },
         uMaria: { value: P.maria },
@@ -961,9 +977,7 @@ function buildScene(renderer, P, paramsRef) {
     pts.frustumCulled = false;
     scene.add(pts);
   }
-  // Дизер-пост всё равно усредняет картинку, поэтому 4× MSAA — лишняя память
-  // и пропускная способность. 2× хватает, чтобы у камней не было «лесенки».
-  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 }));
+  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples }));
   const postMat = keep(
     new THREE.ShaderMaterial({
       uniforms: {
@@ -1416,8 +1430,15 @@ function AsteroidBeltPlanet({
     }
     renderer.setPixelRatio(1);
     renderer.autoClear = true;
-    const built = buildScene(renderer, paramsRef.current, paramsRef);
-    const still = fixedTime !== void 0 || reduced;
+    const software = isSoftwareGL(renderer);
+    const built = buildScene(
+      renderer,
+      paramsRef.current,
+      paramsRef,
+      software ? { bakeW: 1024, bakeH: 512, samples: 4 } : void 0
+    );
+    const still = fixedTime !== void 0 || reduced || software;
+    if (software) root.style.cursor = "default";
     let quality = 1;
     let width = 1;
     let height2 = 1;
@@ -1573,7 +1594,7 @@ function AsteroidBeltPlanet({
         sampled++;
         if (raw > 26) slowFrames++;
         if (sampled % 60 === 0) {
-          if (slowFrames > 30 && quality > 0.55) quality *= 0.8;
+          if (slowFrames > 40 && quality > 0.8) quality *= 0.9;
           slowFrames = 0;
         }
       }

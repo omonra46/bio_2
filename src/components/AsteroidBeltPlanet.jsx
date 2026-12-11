@@ -347,13 +347,6 @@ varying float vTone;
 varying float vSize;
 void main() {
   vec3 n = normalize(vNormal);
-  // Grit: a bump from object-space noise, applied without tangents.
-  float h = (noise3(vLocal * 3.0) * 0.6 + noise3(vLocal * 8.0) * 0.4) * vSize * 0.14;
-  vec3 dpx = dFdx(vWorld), dpy = dFdy(vWorld);
-  vec3 r1 = cross(dpy, n), r2 = cross(n, dpx);
-  float det = dot(dpx, r1);
-  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-  n = normalize(abs(det) * n - grad);
   float ndl = dot(n, uLight);
   float sun = planetShadow(vWorld);
   float lit = max(ndl, 0.0) * sun;
@@ -422,7 +415,7 @@ void main() {
     if (t > 0.0) {
       vec3 q = vWorld + uLight * t;
       float rr = length(q);
-      float grit = 0.55 + 0.45 * noise3(q * 9.0);
+      float grit = 0.55 + 0.45 * hash13(floor(q * 9.0));
       shade = 1.0 - uBeltShadow * beltDensity(rr) * grit;
     }
   }
@@ -555,8 +548,8 @@ void main() {
   float r = length(vLocal.xz);
   float ang = atan(-vLocal.z, vLocal.x) - uTime * uOmega * 0.3;
   vec3 q = vec3(cos(ang) * r, sin(ang) * r, uLayer) * 2.2;
-  float n = noise3(q) * 0.6 + noise3(q * 2.7 + 5.0) * 0.4;
-  float d = beltDensity(r) * smoothstep(0.22, 0.85, n);
+  float n = noise3(q * 1.6 + 3.0);
+  float d = beltDensity(r) * smoothstep(0.28, 0.78, n);
   float lum = d * uHaze * 0.28 * (0.12 + 0.88 * planetShadow(vWorld));
   gl_FragColor = vec4(vec3(lum), 1.0);
 }
@@ -1605,7 +1598,7 @@ function AsteroidBeltPlanet({
         sampled++;
         if (raw > 26) slowFrames++;
         if (sampled % 60 === 0) {
-          if (slowFrames > 40 && quality > (software ? 0.55 : 0.8)) quality *= 0.9;
+          if (slowFrames > 40 && quality > (software ? 0.4 : 0.8)) quality *= 0.9;
           slowFrames = 0;
         }
       }

@@ -52,11 +52,11 @@ export default function HelpModal({ open, onClose }) {
         className="relative w-full max-w-[560px] animate-[glass-in_0.45s_cubic-bezier(0.23,1,0.32,1)] overflow-hidden rounded-[26px] border border-white/25 bg-white/[0.07] text-white shadow-[inset_2px_1px_6px_rgba(255,255,255,0.18),0_40px_90px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Монохромные круги-орбы и бегущий блик */}
+        {/* Монохромные шары и бегущий блик */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
-          <span className="absolute -right-20 -top-24 size-64 animate-[glass-float_14s_ease-in-out_infinite_alternate] rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.30),rgba(255,255,255,0.05)_55%,transparent_72%)] blur-2xl" />
-          <span className="absolute -bottom-28 -left-24 size-72 animate-[glass-float_18s_ease-in-out_infinite_alternate-reverse] rounded-full bg-[radial-gradient(circle_at_60%_40%,rgba(255,255,255,0.16),rgba(255,255,255,0.03)_60%,transparent_76%)] blur-3xl" />
-          <span className="absolute left-1/2 top-1/3 size-36 -translate-x-1/2 rounded-full border border-white/10" />
+          <span className="absolute -right-12 -top-12 size-48 animate-[glass-float_14s_ease-in-out_infinite_alternate] rounded-full bg-[radial-gradient(circle_at_32%_28%,rgba(255,255,255,0.95),rgba(255,255,255,0.28)_42%,rgba(255,255,255,0.04)_72%,transparent_100%)] opacity-70 blur-[1px]" />
+          <span className="absolute -bottom-16 -left-12 size-56 animate-[glass-float_18s_ease-in-out_infinite_alternate-reverse] rounded-full bg-[radial-gradient(circle_at_62%_35%,rgba(255,255,255,0.65),rgba(255,255,255,0.14)_46%,transparent_76%)] opacity-60 blur-[2px]" />
+          <span className="absolute right-16 top-28 size-16 rounded-full border border-white/15 bg-white/[0.03]" />
           <span className="absolute left-0 top-0 h-2.5 w-[150%] rotate-[50deg] animate-[glass-shine_10s_infinite] bg-white/50 blur-[30px]" />
         </div>
 
@@ -64,10 +64,7 @@ export default function HelpModal({ open, onClose }) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-white/45">Помощь</p>
-              <h2
-                id="help-title"
-                className="mt-3 bg-gradient-to-r from-white via-white to-white/40 bg-clip-text text-2xl leading-tight tracking-tight text-transparent"
-              >
+              <h2 id="help-title" className="mt-3 text-2xl leading-tight tracking-tight text-white">
                 Сайт работает медленно?
               </h2>
             </div>

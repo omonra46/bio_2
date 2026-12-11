@@ -959,7 +959,9 @@ function buildScene(renderer, P, paramsRef) {
     pts.frustumCulled = false;
     scene.add(pts);
   }
-  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+  // Дизер-пост всё равно усредняет картинку, поэтому 4× MSAA — лишняя память
+  // и пропускная способность. 2× хватает, чтобы у камней не было «лесенки».
+  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 }));
   const postMat = keep(
     new THREE.ShaderMaterial({
       uniforms: {
@@ -1291,7 +1293,9 @@ function buildScene(renderer, P, paramsRef) {
   };
   const render = ({ time, width, height, dpr, par, quality, tiltOffset }) => {
     const p = paramsRef.current;
-    const sceneScale = Math.min(dpr, 1.5) / dpr * quality;
+    // Сцена не рендерится крупнее экрана: раньше min(dpr, 1.5) при DPR 1
+    // растягивал буфер в 1.5× и множил нагрузку без всякой пользы.
+    const sceneScale = Math.min(dpr, 1.25) / dpr * quality;
     const sw = Math.max(1, Math.round(width * sceneScale));
     const sh = Math.max(1, Math.round(height * sceneScale));
     if (sceneTarget.width !== sw || sceneTarget.height !== sh) sceneTarget.setSize(sw, sh);

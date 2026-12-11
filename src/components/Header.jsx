@@ -1,4 +1,5 @@
 import { useState } from "react";
+import HelpModal from "./HelpModal.jsx";
 
 const LINKS = [
   { href: "#services", label: "Услуги" },
@@ -7,6 +8,7 @@ const LINKS = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-10 border-b border-[#262626] bg-black/85 backdrop-blur-md">
@@ -29,8 +31,19 @@ export default function Header() {
         <nav
           className={`${
             open ? "flex" : "hidden"
-          } fixed top-[60px] left-0 right-0 flex-col gap-0 bg-[#0a0a0a] border-b border-[#262626] md:static md:flex md:flex-row md:gap-6 md:bg-transparent md:border-none`}
+          } fixed top-[60px] left-0 right-0 flex-col gap-0 bg-[#0a0a0a] border-b border-[#262626] md:static md:flex md:flex-row md:items-center md:gap-6 md:bg-transparent md:border-none`}
         >
+          <button
+            type="button"
+            onClick={() => {
+              setHelpOpen(true);
+              setOpen(false);
+            }}
+            className="flex items-center gap-2 px-5 py-4 text-left text-[13px] text-[#a3a3a3] no-underline transition-colors hover:text-white md:px-0 md:py-0"
+          >
+            <span className="grid size-4 place-items-center rounded-full border border-current text-[10px] leading-none" aria-hidden="true">?</span>
+            Сайт работает медленно?
+          </button>
           {LINKS.map((link) => (
             <a
               key={link.href}
@@ -43,6 +56,8 @@ export default function Header() {
           ))}
         </nav>
       </div>
+
+      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
     </header>
   );
 }

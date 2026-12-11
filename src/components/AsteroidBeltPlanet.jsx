@@ -1433,7 +1433,9 @@ function AsteroidBeltPlanet({
       software ? { bakeW: 1024, bakeH: 512, samples: 0 } : void 0
     );
     const still = fixedTime !== void 0 || reduced;
-    let quality = software ? 0.55 : 1;
+    // Полное разрешение сцены на всех устройствах: мыло раздражает сильнее,
+    // чем редкие кадры. Если машина совсем не тянет, качество снизится само.
+    let quality = 1;
     let width = 1;
     let height2 = 1;
     let dpr = 1;
@@ -1596,9 +1598,9 @@ function AsteroidBeltPlanet({
       par = [approach(par[0], goal[0], dt, 1.8), approach(par[1], goal[1], dt, 1.8)];
       if (sampled < 300 && raw < 250) {
         sampled++;
-        if (raw > 26) slowFrames++;
+        if (raw > (software ? 45 : 26)) slowFrames++;
         if (sampled % 60 === 0) {
-          if (slowFrames > 40 && quality > (software ? 0.4 : 0.8)) quality *= 0.9;
+          if (slowFrames > 40 && quality > (software ? 0.7 : 0.8)) quality *= 0.9;
           slowFrames = 0;
         }
       }

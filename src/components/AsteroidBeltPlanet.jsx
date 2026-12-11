@@ -1550,7 +1550,15 @@ function AsteroidBeltPlanet({
       } else wake();
     };
     document.addEventListener("visibilitychange", onVisibility);
+    // Пока страницу прокручивают, 3D рисуется через кадр: композитору
+    // и WebGL не приходится драться за GPU, а дизер скрывает половинный fps.
+    let scrollingUntil = 0;
+    const onScroll = () => {
+      scrollingUntil = clock + 0.15;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     let last = performance.now();
+    let skipDraw = false;
     let slowFrames = 0;
     let sampled = 0;
     const frame = (now) => {
@@ -1564,7 +1572,9 @@ function AsteroidBeltPlanet({
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8);
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9);
       built.step(dt, cssW, cssH);
-      const hit = shatter ? built.rockCircle(cssW, cssH) : null;
+      const skip = clock < scrollingUntil && !drag;
+      skipDraw = skip ? !skipDraw : false;
+      const hit = shatter && !skipDraw ? built.rockCircle(cssW, cssH) : null;
       if (hit) {
         const r = root.getBoundingClientRect();
         root.querySelectorAll("[data-shatter]").forEach((node) => {
@@ -1598,7 +1608,7 @@ function AsteroidBeltPlanet({
           slowFrames = 0;
         }
       }
-      draw();
+      if (!skipDraw) draw();
       raf = requestAnimationFrame(frame);
     };
     if (still) draw();
@@ -1610,6 +1620,7 @@ function AsteroidBeltPlanet({
       observer.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("scroll", onScroll);
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);

@@ -311,24 +311,6 @@ export default function CinematicFooter() {
                   </svg>
                   Связаться со мной
                 </MagneticButton>
-
-                <MagneticButton
-                  as="a"
-                  href="#services"
-                  className="footer-glass-pill group flex items-center gap-3 rounded-full px-10 py-5 text-sm font-bold text-foreground md:text-base"
-                >
-                  <svg
-                    className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-foreground"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12l7 7 7-7" />
-                  </svg>
-                  Посмотреть услуги
-                </MagneticButton>
               </div>
 
               <div className="mt-2 flex w-full flex-wrap justify-center gap-3 md:gap-6">
@@ -360,10 +342,6 @@ export default function CinematicFooter() {
           </div>
 
           <div className="relative z-20 flex w-full flex-col items-center justify-between gap-6 px-6 pb-8 md:flex-row md:px-12">
-            <div className="order-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground md:order-1 md:text-xs">
-              © 2026 mm6. Все права защищены.
-            </div>
-
             <div className="footer-glass-pill order-1 flex cursor-default items-center gap-2 rounded-full border-border/50 px-6 py-3 md:order-2">
               <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:text-xs">
                 Crafted with

@@ -557,7 +557,7 @@ void main() {
   vec3 q = vec3(cos(ang) * r, sin(ang) * r, uLayer) * 2.2;
   float n = noise3(q) * 0.6 + noise3(q * 2.7 + 5.0) * 0.4;
   float d = beltDensity(r) * smoothstep(0.22, 0.85, n);
-  float lum = d * uHaze * 0.13 * (0.12 + 0.88 * planetShadow(vWorld));
+  float lum = d * uHaze * 0.28 * (0.12 + 0.88 * planetShadow(vWorld));
   gl_FragColor = vec4(vec3(lum), 1.0);
 }
 `
@@ -808,7 +808,7 @@ function buildScene(renderer, P, paramsRef) {
     uBeltShadow: { value: P.beltShadow },
     uRot: { value: new THREE.Matrix3() }
   });
-  const planetGeo = keep(new THREE.SphereGeometry(1, 192, 128));
+  const planetGeo = keep(new THREE.SphereGeometry(1, 144, 96));
   const axis = new THREE.Group();
   axis.rotation.set(-0.25, 0, 0.38);
   const planet = new THREE.Mesh(planetGeo, planetMat);
@@ -892,7 +892,7 @@ function buildScene(renderer, P, paramsRef) {
     }
   }
   const pxU = { value: 500 };
-  const dustCount = Math.round(42e3 * P.dust);
+  const dustCount = Math.round(18e3 * P.dust);
   if (dustCount > 0) {
     const orbit = new Float32Array(dustCount * 4);
     const toneArr = new Float32Array(dustCount);
@@ -922,7 +922,9 @@ function buildScene(renderer, P, paramsRef) {
   const hazeGeo = keep(new THREE.RingGeometry(P.beltInner * 0.95, P.beltOuter * 1.04, 256, 16));
   hazeGeo.rotateX(-Math.PI / 2);
   const hazeMats = [];
-  [-0.55, 0, 0.55].forEach((k, i) => {
+  // Три слоя тумана давали тройной overdraw на весь экран; после дизера
+  // разницы не видно, поэтому слой один.
+  [0].forEach((k, i) => {
     const m = material(HAZE_VERT, HAZE_FRAG, { uHaze: { value: 1 }, uLayer: { value: i * 3.7 } }, {
       transparent: true,
       depthWrite: false,

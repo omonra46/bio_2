@@ -1,7 +1,10 @@
 /*
  * Услуги — чередующиеся feature-строки по мотивам Feature UI Row
  * от Sajad Entesari (21st.dev, MIT). Адаптация под монохромную тему проекта.
+ * Контур карточек подсвечен Border Beam (appica-dev, MIT).
  */
+
+import BorderBeam from "./BorderBeam.jsx";
 
 function ArrowIcon() {
   return (
@@ -45,8 +48,13 @@ const WEBSITE_STEPS = [
 
 function WebsiteVisual() {
   return (
-    <div className="relative w-[min(380px,78vw)]">
-      <div className="rounded-xl border border-white/15 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
+    <div className="relative w-[min(460px,100%)]">
+      <BorderBeam
+        length={12}
+        thickness={2}
+        speed={6}
+        className="rounded-xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+      >
         <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
           <p className="pb-3 text-sm">Ваш новый сайт</p>
           <ul>
@@ -63,14 +71,20 @@ function WebsiteVisual() {
             ))}
           </ul>
         </div>
-      </div>
+      </BorderBeam>
     </div>
   );
 }
 
 function BotVisual() {
   return (
-    <div className="w-[min(440px,80vw)] rounded-xl border border-white/15 bg-black/70 p-5 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
+    <BorderBeam
+      length={14}
+      thickness={2}
+      speed={7}
+      delay={-2}
+      className="w-[min(540px,100%)] rounded-xl border border-white/10 bg-black/70 p-6 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+    >
       <div className="flex items-baseline justify-between gap-4 text-sm">
         <span>От идеи до запуска</span>
         <span className="shrink-0 text-white/50">1–2 дня</span>
@@ -90,7 +104,7 @@ function BotVisual() {
         <span>2</span>
       </div>
 
-    </div>
+    </BorderBeam>
   );
 }
 
@@ -103,13 +117,19 @@ const RKO_STEPS = [
 
 function RkoVisual() {
   return (
-    <div className="relative mt-14 w-[min(400px,80vw)]">
+    <div className="relative mt-14 w-[min(480px,100%)]">
       <div className="absolute -right-1 -top-20 z-10 rounded-[10px] border border-white/10 bg-black px-5 py-4 text-white shadow-2xl md:-right-10">
         <div className="font-[Space_Grotesk] text-2xl font-light leading-none tracking-tight">ИП и малый бизнес</div>
         <p className="mt-2 text-[13px] text-white/50">помощь с подключением</p>
       </div>
 
-      <div className="rounded-xl border border-white/15 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1">
+      <BorderBeam
+        length={12}
+        thickness={2}
+        speed={8}
+        delay={-4}
+        className="rounded-xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+      >
         <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
           <p className="pb-3 text-sm">Понятный план подключения</p>
           <ul>
@@ -126,15 +146,20 @@ function RkoVisual() {
             ))}
           </ul>
         </div>
-      </div>
+      </BorderBeam>
     </div>
   );
 }
 
 function AiVideoVisual() {
   return (
-    <div className="flex w-[min(440px,80vw)] items-center justify-center gap-4 sm:gap-6">
-      <div className="aspect-[9/16] w-[120px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[150px]">
+    <div className="flex w-[min(540px,100%)] items-center justify-center gap-4 sm:gap-6">
+      <BorderBeam
+        length={16}
+        thickness={2}
+        speed={5}
+        className="aspect-[9/16] w-[140px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[180px]"
+      >
         <div className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-[#f5f5f5] p-3 text-black">
           <div className="flex items-center justify-between text-[9px] font-semibold tracking-[0.16em]">
             <span>AI / VIDEO</span>
@@ -151,7 +176,7 @@ function AiVideoVisual() {
             <div className="mt-1.5 h-1 w-2/3 rounded-full bg-black/15" />
           </div>
         </div>
-      </div>
+      </BorderBeam>
 
       <div className="min-w-0 flex-1">
         <p className="text-sm text-white/85">Ролик под вашу задачу</p>
@@ -241,8 +266,7 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
         </a>
       </div>
 
-      <div className={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-5 py-16 lg:aspect-[7/5] lg:px-8 lg:py-0 ${reverse ? "lg:order-1" : ""}`}>
-        <VisualPattern />
+      <div className={`relative flex w-full items-center justify-center overflow-hidden px-5 py-16 lg:aspect-[7/5] lg:px-8 lg:py-0 ${reverse ? "lg:order-1" : ""}`}>
         <div className="relative">{visual}</div>
       </div>
     </article>
@@ -252,7 +276,7 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
 export default function Services() {
   return (
     <section id="services" className="bg-black px-5 py-[90px]">
-      <div className="mx-auto max-w-[1100px]">
+      <div className="mx-auto max-w-[1240px]">
         <div className="mb-16 md:mb-20">
           <h2 className="reveal font-[Space_Grotesk] text-[clamp(1.8rem,4.5vw,2.75rem)] tracking-tight">
             Услуги

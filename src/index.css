@@ -43,6 +43,27 @@ body {
   transform: none;
 }
 
+/* Border Beam: бегущий блик по контуру карточки (порт appica-ui, MIT) */
+@property --border-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-beam {
+  to {
+    --border-beam-angle: 360deg;
+  }
+}
+
+@utility animate-border-beam {
+  animation-name: border-beam;
+  animation-duration: var(--border-beam-duration, 6s);
+  animation-delay: var(--border-beam-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 /* Модалка «Сайт работает медленно?»: стеклянная карточка с бликом */
 @keyframes glass-fade {
   from {

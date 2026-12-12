@@ -76,6 +76,27 @@ function WebsiteVisual() {
   );
 }
 
+function BotIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden="true">
+      <rect x="4.5" y="8" width="15" height="11" rx="3.5" />
+      <path d="M12 4.5V8" strokeLinecap="round" />
+      <path d="M9.5 13h.01M14.5 13h.01" strokeLinecap="round" strokeWidth="2.4" />
+      <path d="M9.5 16.2h5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
+      <path d="M12 4.5 18.5 11H14v8.5h-4V11H5.5L12 4.5Z" />
+    </svg>
+  );
+}
+
+const BOT_REPLIES = ["Перенести заявку", "Отменить", "Позвать менеджера"];
+
 function BotVisual() {
   return (
     <BorderBeam
@@ -86,24 +107,52 @@ function BotVisual() {
       className="w-full max-w-[640px] rounded-xl border border-white/10 bg-black/70 p-8 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
     >
       <div className="flex items-baseline justify-between gap-4 text-base">
-        <span>От идеи до запуска</span>
+        <span>Диалог с ботом</span>
         <span className="shrink-0 text-white/50">1–2 дня</span>
       </div>
 
-      <div className="mt-5 flex h-12 overflow-hidden rounded-md bg-white/10">
-        <div className="flex h-full w-[35%] items-center bg-[#f5f5f5] px-4 text-sm text-black">
-          <span className="truncate">Сценарий</span>
+      <div className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
+        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black">
+            <BotIcon />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm">Ваш бот</span>
+            <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/40">
+              <span className="size-1.5 shrink-0 rounded-full bg-white/70" aria-hidden="true" />
+              на связи 24/7
+            </span>
+          </span>
         </div>
-        <div className="flex h-full w-[65%] items-center bg-[#8a8a8a] px-4 text-sm text-black">
-          <span className="truncate">Код и запуск</span>
-        </div>
-      </div>
-      <div className="mt-3 flex justify-between text-xs tabular-nums text-white/35" aria-hidden="true">
-        <span>0</span>
-        <span>1</span>
-        <span>2</span>
-      </div>
 
+        <div className="space-y-2 px-4 py-4 text-sm">
+          <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90">
+            Привет! Чем могу помочь?
+          </p>
+          <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#f5f5f5] px-3.5 py-2.5 text-black">
+            Хочу записаться на завтра
+          </p>
+          <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90">
+            Готово: записал вас на 12:00
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {BOT_REPLIES.map((reply) => (
+              <span key={reply} className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70">
+                {reply}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+          <span className="flex-1 truncate rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white/35">
+            Сообщение…
+          </span>
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black" aria-hidden="true">
+            <SendIcon />
+          </span>
+        </div>
+      </div>
     </BorderBeam>
   );
 }

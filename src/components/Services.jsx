@@ -4,6 +4,7 @@
  * Контур карточек подсвечен Border Beam (appica-dev, MIT).
  */
 
+import { useEffect, useRef, useState } from "react";
 import BorderBeam from "./BorderBeam.jsx";
 
 function ArrowIcon() {
@@ -98,6 +99,23 @@ function SendIcon() {
 const BOT_REPLIES = ["Перенести заявку", "Отменить", "Позвать менеджера"];
 
 function BotVisual() {
+  const [draft, setDraft] = useState("");
+  const [sent, setSent] = useState([]);
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [sent]);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setSent((messages) => [...messages, text]);
+    setDraft("");
+  }
+
   return (
     <BorderBeam
       length={14}
@@ -120,7 +138,11 @@ function BotVisual() {
           </span>
         </div>
 
-        <div className="space-y-2 px-4 py-4 text-sm">
+        <div
+          ref={listRef}
+          aria-live="polite"
+          className="max-h-[260px] space-y-2 overflow-y-auto px-4 py-4 text-sm [scrollbar-color:rgba(255,255,255,0.25)_transparent] [scrollbar-width:thin]"
+        >
           <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90">
             Привет! Чем могу помочь?
           </p>
@@ -137,16 +159,34 @@ function BotVisual() {
               </span>
             ))}
           </div>
+          {sent.map((text, index) => (
+            <p
+              key={index}
+              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-[#f5f5f5] px-3.5 py-2.5 text-black"
+            >
+              {text}
+            </p>
+          ))}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
-          <span className="flex-1 truncate rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white/35">
-            Сообщение…
-          </span>
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black" aria-hidden="true">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+          <input
+            type="text"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="Сообщение…"
+            aria-label="Сообщение боту"
+            autoComplete="off"
+            className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus-visible:bg-white/10"
+          />
+          <button
+            type="submit"
+            aria-label="Отправить сообщение"
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+          >
             <SendIcon />
-          </span>
-        </div>
+          </button>
+        </form>
       </div>
     </BorderBeam>
   );

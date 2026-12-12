@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BorderBeam from "./BorderBeam.jsx";
+import DecryptText from "./DecryptText.jsx";
 
 function ArrowIcon() {
   return (
@@ -400,6 +401,18 @@ export default function Services() {
             cta="Обсудить видео"
             visual={<AiVideoVisual />}
             reverse
+          />
+        </div>
+
+        <div className="mt-24 flex justify-center py-24 md:mt-32 md:py-32">
+          <DecryptText
+            as="p"
+            text="внимание к деталям"
+            trigger="inview"
+            stagger={48}
+            startDelay={250}
+            loop={false}
+            className="max-w-4xl text-center font-[Inter] text-[clamp(1.9rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f5f5f5]"
           />
         </div>
 

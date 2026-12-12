@@ -106,12 +106,7 @@ function BotVisual() {
       delay={-2}
       className="w-full max-w-[640px] rounded-xl border border-white/10 bg-black/70 p-8 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
     >
-      <div className="flex items-baseline justify-between gap-4 text-base">
-        <span>Диалог с ботом</span>
-        <span className="shrink-0 text-white/50">1–2 дня</span>
-      </div>
-
-      <div className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
+      <div className="overflow-hidden rounded-lg bg-white/[0.04]">
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black">
             <BotIcon />

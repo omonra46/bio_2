@@ -48,20 +48,20 @@ const WEBSITE_STEPS = [
 
 function WebsiteVisual() {
   return (
-    <div className="relative w-[min(460px,100%)]">
+    <div className="relative w-full max-w-[620px]">
       <BorderBeam
         length={12}
         thickness={2}
         speed={6}
-        className="rounded-xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+        className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
       >
-        <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
-          <p className="pb-3 text-sm">Ваш новый сайт</p>
+        <div className="rounded-lg bg-[#f5f5f5] p-6 text-black">
+          <p className="pb-4 text-base">Ваш новый сайт</p>
           <ul>
             {WEBSITE_STEPS.map((step) => (
-              <li key={step.label} className="flex items-center justify-between gap-4 border-t border-black/[0.07] py-2.5 text-[13px]">
-                <span className="flex items-center gap-2 text-black/65">
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-black text-white">
+              <li key={step.label} className="flex items-center justify-between gap-4 border-t border-black/[0.07] py-3.5 text-sm">
+                <span className="flex items-center gap-2.5 text-black/65">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-black text-white">
                     <CheckIcon />
                   </span>
                   {step.label}
@@ -83,22 +83,22 @@ function BotVisual() {
       thickness={2}
       speed={7}
       delay={-2}
-      className="w-[min(540px,100%)] rounded-xl border border-white/10 bg-black/70 p-6 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+      className="w-full max-w-[640px] rounded-xl border border-white/10 bg-black/70 p-8 text-white backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
     >
-      <div className="flex items-baseline justify-between gap-4 text-sm">
+      <div className="flex items-baseline justify-between gap-4 text-base">
         <span>От идеи до запуска</span>
         <span className="shrink-0 text-white/50">1–2 дня</span>
       </div>
 
-      <div className="mt-4 flex h-10 overflow-hidden rounded-md bg-white/10">
-        <div className="flex h-full w-[35%] items-center bg-[#f5f5f5] px-3 text-xs text-black">
+      <div className="mt-5 flex h-12 overflow-hidden rounded-md bg-white/10">
+        <div className="flex h-full w-[35%] items-center bg-[#f5f5f5] px-4 text-sm text-black">
           <span className="truncate">Сценарий</span>
         </div>
-        <div className="flex h-full w-[65%] items-center bg-[#8a8a8a] px-3 text-xs text-black">
+        <div className="flex h-full w-[65%] items-center bg-[#8a8a8a] px-4 text-sm text-black">
           <span className="truncate">Код и запуск</span>
         </div>
       </div>
-      <div className="mt-2 flex justify-between text-[11px] tabular-nums text-white/35" aria-hidden="true">
+      <div className="mt-3 flex justify-between text-xs tabular-nums text-white/35" aria-hidden="true">
         <span>0</span>
         <span>1</span>
         <span>2</span>
@@ -117,7 +117,7 @@ const RKO_STEPS = [
 
 function RkoVisual() {
   return (
-    <div className="relative mt-14 w-[min(480px,100%)]">
+    <div className="relative mt-14 w-full max-w-[600px]">
       <div className="absolute -right-1 -top-20 z-10 rounded-[10px] border border-white/10 bg-black px-5 py-4 text-white shadow-2xl md:-right-10">
         <div className="font-[Space_Grotesk] text-2xl font-light leading-none tracking-tight">ИП и малый бизнес</div>
         <p className="mt-2 text-[13px] text-white/50">помощь с подключением</p>
@@ -128,15 +128,15 @@ function RkoVisual() {
         thickness={2}
         speed={8}
         delay={-4}
-        className="rounded-xl border border-white/10 bg-white/[0.06] p-2 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
+        className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1"
       >
-        <div className="rounded-lg bg-[#f5f5f5] p-4 text-black">
-          <p className="pb-3 text-sm">Понятный план подключения</p>
+        <div className="rounded-lg bg-[#f5f5f5] p-6 text-black">
+          <p className="pb-4 text-base">Понятный план подключения</p>
           <ul>
             {RKO_STEPS.map((step) => (
-              <li key={step.label} className="flex flex-col gap-2 border-t border-black/[0.07] py-2.5 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                <span className="flex items-center gap-2 text-black/65">
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-black text-white">
+              <li key={step.label} className="flex flex-col gap-2 border-t border-black/[0.07] py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <span className="flex items-center gap-2.5 text-black/65">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-black text-white">
                     <CheckIcon />
                   </span>
                   {step.label}
@@ -153,25 +153,25 @@ function RkoVisual() {
 
 function AiVideoVisual() {
   return (
-    <div className="flex w-[min(540px,100%)] items-center justify-center gap-4 sm:gap-6">
+    <div className="flex w-full max-w-[640px] items-center justify-center gap-4 sm:gap-8">
       <BorderBeam
         length={16}
         thickness={2}
         speed={5}
-        className="aspect-[9/16] w-[140px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[180px]"
+        className="aspect-[9/16] w-[160px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[210px]"
       >
-        <div className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-[#f5f5f5] p-3 text-black">
-          <div className="flex items-center justify-between text-[9px] font-semibold tracking-[0.16em]">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-[#f5f5f5] p-4 text-black">
+          <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.16em]">
             <span>AI / VIDEO</span>
             <span>9:16</span>
           </div>
-          <div className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black text-white shadow-lg">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-4" aria-hidden="true">
+          <div className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black text-white shadow-lg">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-5" aria-hidden="true">
               <path d="m8 5 11 7-11 7V5Z" />
             </svg>
           </div>
           <div className="mt-auto">
-            <p className="text-xs font-semibold">Ваш продукт</p>
+            <p className="text-sm font-semibold">Ваш продукт</p>
             <div className="mt-2 h-1 w-full rounded-full bg-black/15" />
             <div className="mt-1.5 h-1 w-2/3 rounded-full bg-black/15" />
           </div>
@@ -179,18 +179,18 @@ function AiVideoVisual() {
       </BorderBeam>
 
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-white/85">Ролик под вашу задачу</p>
+        <p className="text-base text-white/85">Ролик под вашу задачу</p>
         <div className="mt-4 space-y-2.5">
-          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2.5">
-            <p className="text-xs text-white">Истории</p>
-            <p className="mt-0.5 text-[11px] text-white/45">Вертикальный формат</p>
+          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3.5">
+            <p className="text-sm text-white">Истории</p>
+            <p className="mt-0.5 text-xs text-white/45">Вертикальный формат</p>
           </div>
-          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2.5">
-            <p className="text-xs text-white">Реклама</p>
-            <p className="mt-0.5 text-[11px] text-white/45">Акцент на продукте</p>
+          <div className="rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3.5">
+            <p className="text-sm text-white">Реклама</p>
+            <p className="mt-0.5 text-xs text-white/45">Акцент на продукте</p>
           </div>
         </div>
-        <p className="mt-4 flex items-center gap-2 text-[11px] text-white/50">
+        <p className="mt-4 flex items-center gap-2 text-xs text-white/50">
           <span className="rounded bg-[#f5f5f5] px-1.5 py-0.5 text-black">1 день</span>
           на готовый ролик
         </p>
@@ -267,7 +267,7 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
       </div>
 
       <div className={`relative flex w-full items-center justify-center overflow-hidden px-5 py-16 lg:aspect-[7/5] lg:px-8 lg:py-0 ${reverse ? "lg:order-1" : ""}`}>
-        <div className="relative">{visual}</div>
+        <div className="relative flex w-full justify-center">{visual}</div>
       </div>
     </article>
   );
@@ -276,7 +276,7 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
 export default function Services() {
   return (
     <section id="services" className="bg-black px-5 py-[90px]">
-      <div className="mx-auto max-w-[1240px]">
+      <div className="mx-auto max-w-[1280px]">
         <div className="mb-16 md:mb-20">
           <h2 className="reveal font-[Space_Grotesk] text-[clamp(1.8rem,4.5vw,2.75rem)] tracking-tight">
             Услуги

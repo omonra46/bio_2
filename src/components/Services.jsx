@@ -24,23 +24,6 @@ function CheckIcon() {
   );
 }
 
-function VisualPattern() {
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/4 opacity-30 [mask-image:linear-gradient(90deg,#000,transparent)]"
-        style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, transparent 1px 9px)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-1/4 opacity-30 [mask-image:linear-gradient(270deg,#000,transparent)]"
-        style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, transparent 1px 9px)" }}
-      />
-    </>
-  );
-}
-
 const WEBSITE_STEPS = [
   { label: "Дизайн и структура", value: "Продумано" },
   { label: "Адаптив под телефон", value: "Готово" },
@@ -284,50 +267,6 @@ function AiVideoVisual() {
   );
 }
 
-function ContactBanner() {
-  return (
-    <aside className="reveal relative overflow-hidden rounded-xl border border-white/10 bg-[#141414] px-6 py-8 sm:px-8 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:px-10 md:py-10" aria-label="Стоимость и контакты">
-      <VisualPattern />
-      <div className="relative">
-        <p className="flex items-center gap-2 text-sm text-white/50">
-          <span className="h-px w-5 bg-white/35" aria-hidden="true" />
-          Обсудим ваш проект
-        </p>
-        <h3 className="mt-4 font-[Space_Grotesk] text-[clamp(28px,4vw,42px)] font-normal leading-tight tracking-[-0.03em] text-[#f5f5f5]">
-          Цена договорная
-        </h3>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
-          Стоимость зависит от задачи и объёма работы. Напишите — обсудим детали и заранее согласуем цену.
-        </p>
-      </div>
-
-      <a
-        href="https://t.me/mm6_hello"
-        target="_blank"
-        rel="noreferrer"
-        className="group relative mt-7 flex min-w-0 items-center justify-between gap-5 rounded-xl bg-[#f5f5f5] px-5 py-4 text-black transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0 md:min-w-[280px]"
-        aria-label="Написать в Telegram: @mm6_hello"
-      >
-        <span className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-white">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-5" aria-hidden="true">
-              <path d="m21 3-7.5 18-4.2-7.8L3 9.6 21 3Z" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="m9.3 13.2 4.5-4.5" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="min-w-0">
-            <span className="block text-xs text-black/50">Telegram</span>
-            <span className="mt-0.5 block truncate font-[Space_Grotesk] text-xl tracking-tight">@mm6_hello</span>
-          </span>
-        </span>
-        <span className="transition-transform duration-300 group-hover:translate-x-1">
-          <ArrowIcon />
-        </span>
-      </a>
-    </aside>
-  );
-}
-
 function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false }) {
   return (
     <article className={`reveal grid w-full items-center gap-10 lg:gap-14 ${reverse ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"}`}>
@@ -404,7 +343,7 @@ export default function Services() {
           />
         </div>
 
-        <div className="mt-24 flex justify-center py-24 md:mt-32 md:py-32">
+        <div className="mt-24 flex flex-col items-center gap-4 py-24 md:mt-32 md:py-32">
           <DecryptText
             as="p"
             text="внимание к деталям"
@@ -414,10 +353,16 @@ export default function Services() {
             loop={false}
             className="max-w-4xl text-center font-[Inter] text-[clamp(1.9rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f5f5f5]"
           />
-        </div>
-
-        <div className="mt-20 md:mt-24">
-          <ContactBanner />
+          <DecryptText
+            as="p"
+            text="цена договорная"
+            trigger="inview"
+            stagger={48}
+            startDelay={450}
+            seed={2}
+            loop={false}
+            className="max-w-4xl text-center font-[Inter] text-[clamp(1.9rem,6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f5f5f5]"
+          />
         </div>
       </div>
     </section>

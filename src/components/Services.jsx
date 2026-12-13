@@ -187,7 +187,7 @@ function RkoVisual() {
   return (
     <div className="relative mt-14 w-full max-w-[600px]">
       <div className="absolute -right-1 -top-20 z-10 rounded-[10px] border border-white/10 bg-black px-5 py-4 text-white shadow-2xl md:-right-10">
-        <div className="font-[Space_Grotesk] text-2xl font-light leading-none tracking-tight">ИП и малый бизнес</div>
+        <div className="font-[Space_Grotesk,Inter,sans-serif] text-2xl font-light leading-none tracking-tight">ИП и малый бизнес</div>
         <p className="mt-2 text-[13px] text-white/50">помощь с подключением</p>
       </div>
 
@@ -355,7 +355,7 @@ function FeatureRow({ eyebrow, title, description, cta, visual, reverse = false 
           <span className="h-px w-5 bg-white/35" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h3 className="mt-6 font-[Space_Grotesk] text-[clamp(30px,3vw,44px)] font-normal leading-[1.1] tracking-[-0.03em] text-[#f5f5f5]">
+        <h3 className="mt-6 font-[Space_Grotesk,Inter,sans-serif] text-[clamp(30px,3vw,44px)] font-normal leading-[1.1] tracking-[-0.03em] text-[#f5f5f5]">
           {title}
         </h3>
         <p className="mt-4 text-base leading-relaxed text-white/60">{description}</p>
@@ -382,7 +382,7 @@ export default function Services() {
     <section id="services" className="bg-black px-5 py-[90px]">
       <div className="mx-auto max-w-[1280px]">
         <div className="mb-16 md:mb-20">
-          <h2 className="reveal font-[Space_Grotesk] text-[clamp(1.8rem,4.5vw,2.75rem)] tracking-tight">
+          <h2 className="reveal font-[Space_Grotesk,Inter,sans-serif] text-[clamp(1.8rem,4.5vw,2.75rem)] tracking-tight">
             Услуги
           </h2>
           <p className="reveal mt-2 max-w-2xl text-lg text-[#a3a3a3]">

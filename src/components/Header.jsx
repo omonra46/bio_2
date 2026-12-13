@@ -7,14 +7,15 @@ const LINKS = [
   { href: "#contacts", label: "Контакты" },
 ];
 
-// Знак «Орбита»: кольцо, ядро и точка-спутник.
+// Знак «Орбита»: изображение из public/mm6-logo.jpg.
 function OrbitMark({ className = "" }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
-      <circle cx="12" cy="12" r="7.25" stroke="currentColor" strokeWidth="1.4" opacity="0.45" />
-      <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-      <circle cx="18.1" cy="5.9" r="1.6" fill="currentColor" />
-    </svg>
+    <img
+      src="/mm6-logo.jpg"
+      alt=""
+      aria-hidden="true"
+      className={`${className} object-contain`}
+    />
   );
 }
 
@@ -52,7 +53,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[60px] max-w-[1000px] items-center justify-between px-5">
         <a href="#hero" className="group flex items-center gap-2.5 text-white no-underline">
-          <OrbitMark className="size-6 shrink-0 transition-transform duration-700 group-hover:rotate-90" />
+          <OrbitMark className="size-8 shrink-0 transition-transform duration-700 group-hover:rotate-90" />
           <span className="font-[Space_Grotesk] text-[15px] font-semibold tracking-tight">mm6</span>
         </a>
 

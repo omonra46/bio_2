@@ -82,6 +82,7 @@ export default function Header() {
             className="flex cursor-pointer flex-col items-center justify-center gap-[5px] border-none bg-transparent p-1 md:hidden"
             aria-label={open ? "Закрыть меню" : "Меню"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen(!open)}
           >
             <span
@@ -105,6 +106,8 @@ export default function Header() {
 
       {/* Мобильное меню */}
       <nav
+        id="mobile-menu"
+        inert={!open}
         className={`absolute left-0 right-0 top-full origin-top border-b border-white/10 bg-[#0a0a0a]/95 backdrop-blur-md transition-all duration-300 md:hidden ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"

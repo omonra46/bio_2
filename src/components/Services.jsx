@@ -219,7 +219,55 @@ function RkoVisual() {
   );
 }
 
+const AI_VIDEO_SRC = "/media/ai-video.mp4";
+const AI_VIDEO_POSTER = "/media/ai-video-poster.jpg";
+
+function PlayPauseIcon({ playing }) {
+  if (playing) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
+        <rect x="7" y="5" width="3.6" height="14" rx="1.2" />
+        <rect x="13.4" y="5" width="3.6" height="14" rx="1.2" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-5" aria-hidden="true">
+      <path d="m8 5 11 7-11 7V5Z" />
+    </svg>
+  );
+}
+
 function AiVideoVisual() {
+  const videoRef = useRef(null);
+  const pauseHintTimer = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [showPauseHint, setShowPauseHint] = useState(false);
+
+  useEffect(() => {
+    return () => window.clearTimeout(pauseHintTimer.current);
+  }, []);
+
+  function flashPauseHint() {
+    window.clearTimeout(pauseHintTimer.current);
+    setShowPauseHint(true);
+    pauseHintTimer.current = window.setTimeout(() => setShowPauseHint(false), 800);
+  }
+
+  async function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      try {
+        await video.play();
+      } catch {
+        setIsPlaying(false);
+      }
+    } else {
+      video.pause();
+    }
+  }
+
   return (
     <div className="flex w-full max-w-[640px] items-center justify-center gap-4 sm:gap-8">
       <BorderBeam
@@ -228,21 +276,49 @@ function AiVideoVisual() {
         speed={5}
         className="aspect-[9/16] w-[160px] shrink-0 rounded-[22px] border border-white/20 bg-black p-1.5 shadow-2xl sm:w-[210px]"
       >
-        <div className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-[#f5f5f5] p-4 text-black">
-          <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.16em]">
+        <div className="relative h-full overflow-hidden rounded-[16px] bg-black">
+          <video
+            ref={videoRef}
+            src={AI_VIDEO_SRC}
+            poster={AI_VIDEO_POSTER}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Пример ИИ-видео"
+            className="absolute inset-0 h-full w-full object-cover"
+            onPlay={() => {
+              setIsPlaying(true);
+              flashPauseHint();
+            }}
+            onPause={() => {
+              window.clearTimeout(pauseHintTimer.current);
+              setIsPlaying(false);
+              setShowPauseHint(false);
+            }}
+          />
+
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-black/60 to-transparent px-3 pb-6 pt-2.5 text-[10px] font-semibold tracking-[0.16em] text-white/90">
             <span>AI / VIDEO</span>
             <span>9:16</span>
           </div>
-          <div className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black text-white shadow-lg">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 size-5" aria-hidden="true">
-              <path d="m8 5 11 7-11 7V5Z" />
-            </svg>
-          </div>
-          <div className="mt-auto">
-            <p className="text-sm font-semibold">Ваш продукт</p>
-            <div className="mt-2 h-1 w-full rounded-full bg-black/15" />
-            <div className="mt-1.5 h-1 w-2/3 rounded-full bg-black/15" />
-          </div>
+
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? "Поставить видео на паузу" : "Воспроизвести видео без звука"}
+            aria-pressed={isPlaying}
+            className="group absolute inset-0 z-20 grid cursor-pointer touch-manipulation select-none place-items-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white/70"
+          >
+            <span
+              aria-hidden="true"
+              className={`grid size-14 place-items-center rounded-full bg-black/70 text-white shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 ${
+                isPlaying && !showPauseHint ? "scale-90 opacity-0" : "scale-100 opacity-100"
+              }`}
+            >
+              <PlayPauseIcon playing={isPlaying} />
+            </span>
+          </button>
         </div>
       </BorderBeam>
 

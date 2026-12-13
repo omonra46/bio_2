@@ -308,12 +308,16 @@ function AiVideoVisual() {
             onClick={togglePlayback}
             aria-label={isPlaying ? "Поставить видео на паузу" : "Воспроизвести видео без звука"}
             aria-pressed={isPlaying}
-            className="group absolute inset-0 z-20 grid cursor-pointer touch-manipulation select-none place-items-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white/70"
+            className="absolute inset-0 z-20 grid cursor-pointer touch-manipulation select-none place-items-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white/70"
           >
             <span
               aria-hidden="true"
-              className={`grid size-14 place-items-center rounded-full bg-black/70 text-white shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 ${
-                isPlaying && !showPauseHint ? "scale-90 opacity-0" : "scale-100 opacity-100"
+              className={`grid size-14 place-items-center rounded-full transition-all duration-300 ${
+                isPlaying
+                  ? `bg-black/25 text-white/60 shadow-none backdrop-blur-[1px] ${
+                      showPauseHint ? "scale-100 opacity-30" : "scale-90 opacity-0"
+                    }`
+                  : "scale-100 bg-black/70 text-white opacity-100 shadow-lg backdrop-blur-sm"
               }`}
             >
               <PlayPauseIcon playing={isPlaying} />

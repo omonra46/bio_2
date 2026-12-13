@@ -116,10 +116,9 @@ const FOOTER_CSS = `
 }
 
 .footer-text-glow {
-  background: linear-gradient(180deg, var(--foreground) 0%, color-mix(in oklch, var(--foreground) 40%, transparent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  /* Раньше здесь был градиент через background-clip: text. В Chrome он
+     отрисовывался почти чёрным, и заголовок пропадал на фоне. */
+  color: var(--foreground);
   filter: drop-shadow(0px 0px 20px color-mix(in oklch, var(--foreground) 15%, transparent));
 }
 `;

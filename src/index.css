@@ -43,6 +43,15 @@ body {
   transform: none;
 }
 
+/* Для тех, кто просил меньше анимации: блоки сразу видны */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Border Beam: бегущий блик по контуру карточки (порт appica-ui, MIT) */
 @property --border-beam-angle {
   syntax: "<angle>";

@@ -249,6 +249,10 @@ export default function CinematicFooter() {
   useEffect(() => {
     if (!wrapperRef.current) return;
 
+    // Не анимируем, если пользователь просил меньше движения:
+    // без этого текст остался бы скрытым до скролла.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         giantRef.current,

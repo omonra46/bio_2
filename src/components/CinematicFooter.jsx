@@ -115,6 +115,40 @@ const FOOTER_CSS = `
   background-clip: text;
 }
 
+/* Низкие экраны (телефон в альбомной ориентации, маленькие окна):
+   футер фиксированной высоты, поэтому уплотняем отступы, чтобы
+   кнопка «Наверх» и нижняя панель не уезжали за край. */
+@media (max-height: 640px) {
+  .cinematic-footer-wrapper .footer-marquee {
+    top: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .cinematic-footer-wrapper .footer-content {
+    margin-top: 2.5rem;
+  }
+
+  .cinematic-footer-wrapper .footer-text-glow {
+    font-size: clamp(1.6rem, 7vh, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .cinematic-footer-wrapper .footer-content > div {
+    gap: 0.75rem;
+  }
+
+  .cinematic-footer-wrapper .footer-content a {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .cinematic-footer-wrapper .footer-bottom {
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+  }
+}
+
 .footer-text-glow {
   /* Раньше здесь был градиент через background-clip: text. В Chrome он
      отрисовывался почти чёрным, и заголовок пропадал на фоне. */
@@ -277,14 +311,14 @@ export default function CinematicFooter() {
             MM6
           </div>
 
-          <div className="absolute left-0 top-12 z-10 w-full -rotate-2 scale-110 overflow-hidden border-y border-border/50 bg-background/60 py-4 shadow-2xl backdrop-blur-md">
+          <div className="footer-marquee absolute left-0 top-12 z-10 w-full -rotate-2 scale-110 overflow-hidden border-y border-border/50 bg-background/60 py-4 shadow-2xl backdrop-blur-md">
             <div className="flex w-max animate-footer-scroll-marquee text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground md:text-sm">
               <MarqueeItem />
               <MarqueeItem />
             </div>
           </div>
 
-          <div className="relative z-10 mx-auto mt-20 flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6">
+          <div className="footer-content relative z-10 mx-auto mt-20 flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6">
             <h2
               ref={headingRef}
               className="footer-text-glow mb-12 text-center text-5xl font-black tracking-tighter md:text-8xl"
@@ -341,7 +375,7 @@ export default function CinematicFooter() {
             </div>
           </div>
 
-          <div className="relative z-20 flex w-full flex-col items-center justify-between gap-6 px-6 pb-8 md:flex-row md:px-12">
+          <div className="footer-bottom relative z-20 flex w-full flex-col items-center justify-between gap-6 px-6 pb-8 md:flex-row md:px-12">
             <div className="footer-glass-pill order-1 flex cursor-default items-center gap-2 rounded-full border-border/50 px-6 py-3 md:order-2">
               <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:text-xs">
                 Crafted with

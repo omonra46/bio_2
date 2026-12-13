@@ -53,7 +53,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[60px] max-w-[1000px] items-center justify-between px-5">
         <a href="#hero" className="group flex items-center gap-2.5 text-white no-underline">
-          <OrbitMark className="size-8 shrink-0 transition-transform duration-700 group-hover:rotate-90" />
+          <OrbitMark className="size-11 shrink-0 transition-transform duration-700 group-hover:rotate-90" />
           <span className="font-[Space_Grotesk] text-[15px] font-semibold tracking-tight">mm6</span>
         </a>
 

@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import BorderBeam from "./BorderBeam.jsx";
 import DecryptText from "./DecryptText.jsx";
+import { askAssistant } from "../lib/assistant.js";
 
 function ArrowIcon() {
   return (
@@ -80,24 +81,53 @@ function SendIcon() {
   );
 }
 
-const BOT_REPLIES = ["Перенести заявку", "Отменить", "Позвать менеджера"];
+const BOT_REPLIES = ["Сколько стоит сайт?", "Что с ботами?", "Как связаться?"];
+
+const BOT_GREETING = "Привет! Расскажу про услуги и помогу с заказом. Чем могу помочь?";
+
+const BOT_ERROR = "Не получилось связаться с ИИ. Напишите в Telegram: https://t.me/mm6_hello";
 
 function BotVisual() {
   const [draft, setDraft] = useState("");
-  const [sent, setSent] = useState([]);
+  const [messages, setMessages] = useState([{ role: "assistant", text: BOT_GREETING }]);
+  const [pending, setPending] = useState(false);
   const listRef = useRef(null);
+  const requestRef = useRef(0);
 
   useEffect(() => {
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
-  }, [sent]);
+  }, [messages, pending]);
+
+  useEffect(() => () => {
+    requestRef.current += 1;
+  }, []);
+
+  async function sendMessage(rawText) {
+    const text = rawText.trim();
+    if (!text || pending) return;
+
+    const history = [...messages, { role: "user", text }];
+    setMessages(history);
+    setDraft("");
+    setPending(true);
+
+    const requestId = ++requestRef.current;
+    let reply;
+    try {
+      reply = (await askAssistant(history)).text;
+    } catch {
+      reply = BOT_ERROR;
+    }
+    if (requestRef.current !== requestId) return;
+
+    setMessages((current) => [...current, { role: "assistant", text: reply }]);
+    setPending(false);
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
-    const text = draft.trim();
-    if (!text) return;
-    setSent((messages) => [...messages, text]);
-    setDraft("");
+    sendMessage(draft);
   }
 
   return (
@@ -127,30 +157,40 @@ function BotVisual() {
           aria-live="polite"
           className="max-h-[260px] space-y-2 overflow-y-auto px-4 py-4 text-sm [scrollbar-color:rgba(255,255,255,0.25)_transparent] [scrollbar-width:thin]"
         >
-          <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90">
-            Привет! Чем могу помочь?
-          </p>
-          <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#f5f5f5] px-3.5 py-2.5 text-black">
-            Хочу записаться на завтра
-          </p>
-          <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90">
-            Готово: записал вас на 12:00
-          </p>
-          <div className="flex flex-wrap gap-2 pt-1">
-            {BOT_REPLIES.map((reply) => (
-              <span key={reply} className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70">
-                {reply}
-              </span>
-            ))}
-          </div>
-          {sent.map((text, index) => (
+          {messages.map((message, index) => (
             <p
               key={index}
-              className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-[#f5f5f5] px-3.5 py-2.5 text-black"
+              className={
+                message.role === "user"
+                  ? "ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-[#f5f5f5] px-3.5 py-2.5 text-black"
+                  : "w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/90"
+              }
             >
-              {text}
+              {message.text}
             </p>
           ))}
+          {pending && (
+            <p
+              className="w-fit rounded-2xl rounded-tl-sm bg-[#1a1a1a] px-3.5 py-2.5 text-white/50"
+              aria-label="Бот печатает"
+            >
+              …
+            </p>
+          )}
+          {!pending && messages.length === 1 && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {BOT_REPLIES.map((reply) => (
+                <button
+                  key={reply}
+                  type="button"
+                  onClick={() => sendMessage(reply)}
+                  className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-colors hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+                >
+                  {reply}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
@@ -158,15 +198,16 @@ function BotVisual() {
             type="text"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder="Сообщение…"
+            placeholder={pending ? "Печатаю…" : "Сообщение…"}
             aria-label="Сообщение боту"
             autoComplete="off"
             className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
           />
           <button
             type="submit"
+            disabled={pending || !draft.trim()}
             aria-label="Отправить сообщение"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-black transition-opacity duration-200 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <SendIcon />
           </button>

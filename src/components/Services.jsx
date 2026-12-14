@@ -115,7 +115,7 @@ function BotVisual() {
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm">Ваш бот</span>
-            <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/40">
+            <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/55">
               <span className="size-1.5 shrink-0 rounded-full bg-white/70" aria-hidden="true" />
               на связи 24/7
             </span>
@@ -161,7 +161,7 @@ function BotVisual() {
             placeholder="Сообщение…"
             aria-label="Сообщение боту"
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus-visible:bg-white/10"
+            className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-3.5 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
           />
           <button
             type="submit"
